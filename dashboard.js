@@ -28,20 +28,8 @@ function chart(x) {
     '</div>'
   );
 }
-function metric(i, t, v, desc, c = '') {
-  return (
-    '<div class=metric><div class=line><span class="badge ' +
-    c +
-    '">' +
-    icon(i) +
-    '</span>' +
-    t +
-    '</div><b>' +
-    v +
-    '</b><small style="display:block">' +
-    desc +
-    '</small></div>'
-  );
+function metric(i, t, v, desc, c = '', target = 1) {
+  return `<button class="metric" onclick="show(${target})"><span class=line><span class="badge ${c}">${icon(i)}</span>${t}</span><b>${v}</b><small>${desc}</small></button>`;
 }
 function overview() {
   let r = ranks(d),
@@ -51,28 +39,27 @@ function overview() {
     count = d.q.filter((v) => v != null).length;
   return (
     '<div class=banner>' +
-    art +
     '<div><span class=pill>' +
-    (d.demo ? 'Simulasi • Data contoh' : 'Lokasi pengamatan') +
+    (d.demo ? 'SIMULASI • DATA CONTOH' : 'LOKASI PENGAMATAN') +
     '</span><h1>' +
     esc(d.name) +
     '</h1><p>' +
     (ready
       ? r.length
-        ? 'Prioritas saat ini • ' + topics[priority()][2]
+        ? 'Prioritas • ' + topics[priority()][2]
         : 'Semua aspek terpenuhi. Lanjutkan pemantauan.'
       : 'Sudah diperiksa ' + count + ' dari 5 aspek pemilahan sampah.') +
     '</p><div class=line style="flex-wrap:wrap">' +
     (ready ? go(3, 'Lihat rencana aksi') : go(1, 'Isi asesmen')) +
-    btn('Detail lokasi', 'locationForm(true)') +
-    '</div></div></div><div class=grid>' +
+    btn('Detail lokasi', 'locationForm(true)', 'ghost') +
+    '</div></div></div><div class="grid indicators">' +
     metric(
       1,
       'Aspek terpenuhi',
       d.q.filter((v) => v === 2).length + ' / 5',
       count + ' aspek sudah diperiksa',
     ) +
-    metric(9, 'Perlu perhatian', r.length, 'Aspek yang perlu ditinjau', 'amber') +
+    metric(9, 'Perlu perhatian', r.length, 'Aspek belum terpenuhi', 'amber', 2) +
     metric(
       3,
       'Aksi selesai',
@@ -83,16 +70,17 @@ function overview() {
         r.filter((i) => !a.includes(i)).length +
         ' belum dijadwalkan',
       'blue',
+      3,
     ) +
-    '</div><section class=row><div><h2>Skor program • ' +
-    fmt(calc(d).score) +
-    ' / 100</h2><small>' +
-    calc(d).filled +
-    ' dari 20 indikator lengkap' +
-    (calc(d).filled < 20 ? ' • Sementara' : '') +
-    '</small></div>' +
-    go(4, 'Evaluasi enam aspek') +
-    '</section><div class="grid pair"><section><div class=row><h2>Prioritas penanganan</h2>' +
+    metric(
+      4,
+      'Skor program',
+      fmt(calc(d).score) + '<em> / 100</em>',
+      calc(d).filled + ' dari 20 indikator' + (calc(d).filled < 20 ? ' • sementara' : ''),
+      'purple',
+      4,
+    ) +
+    '</div><div class="grid pair"><section><div class=row><h2>Prioritas penanganan</h2>' +
     go(2, 'Lihat semua', 'link') +
     '</div>' +
     (ready
@@ -122,6 +110,13 @@ function overview() {
       ? chart(d)
       : '<p class=empty>Belum ada pengamatan. Catat jumlah benda yang masuk ke wadah yang tepat.</p>' +
         go(4, 'Catat hasil')) +
-    '</section></div>'
+    '</section></div><section class="row"><div><h2>Uji harian</h2><small>' +
+    observations().length +
+    ' pengamatan • 20 benda per uji</small></div>' +
+    go(7, 'Buka catatan') +
+    '</section><div class="row educationTitle"><h2>Panduan pemilahan</h2>' +
+    go(8, 'Mulai kuis', 'link') +
+    '</div>' +
+    gallery()
   );
 }

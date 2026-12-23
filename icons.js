@@ -16,4 +16,7 @@ const icon = (i) =>
   '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="' +
   paths[i] +
   '"/></svg>';
-const art = '<img class="desa" src="./assets/desa.svg" alt="">';
+paths.push(
+  'M4 5h16v16H4zM8 3v4M16 3v4M4 10h16M9 15l2 2 4-4',
+  'M3 12Q2 4 20 3Q22 20 8 19M3 22L15 10',
+);

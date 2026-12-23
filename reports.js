@@ -72,6 +72,9 @@ function report() {
     '<p>' +
     esc(d.note) +
     '</p></section>' +
+    (observations().length
+      ? '<section><h2>Uji harian</h2>' + recordTable(true) + '</section>'
+      : '') +
     extraReport() +
     (d.history.length ? '<section><h3>Riwayat evaluasi</h3>' + archives() + '</section>' : '')
   );
@@ -118,6 +121,10 @@ function guide() {
       [
         'Atur tugas tim',
         'Pilih Buat tugas untuk tiap masalah. Sesuaikan saran, penanggung jawab, jadwal, dan status. Tugas lama tetap tersimpan saat jawaban asesmen berubah.',
+      ],
+      [
+        'Ukur perkembangan harian',
+        'Buka Uji harian dan tambahkan satu catatan untuk tiap 20 benda. Unduh CSV untuk menyimpan catatan. Data ini terpisah dari Evaluasi.',
       ],
       [
         'Periksa hasil',

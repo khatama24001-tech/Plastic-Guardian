@@ -100,17 +100,21 @@ function locationForm(edit = false) {
   $('loc').oninput = () => $('loc').setCustomValidity('');
   $('modal').showModal();
 }
+steps.push('Uji harian', 'Belajar memilah');
+const menuOrder = [0, 1, 2, 3, 7, 4, 5, 8, 6];
 function show(i, top = true) {
   if (i !== n) group = -1;
   n = i;
   d = list[idx];
   initEval(d);
   save();
-  $('mobileNav').innerHTML = steps
-    .map((t, j) => '<option value=' + j + (n === j ? ' selected' : '') + '>' + t + '</option>')
+  $('mobileNav').innerHTML = menuOrder
+    .map((j) => '<option value=' + j + (n === j ? ' selected' : '') + '>' + steps[j] + '</option>')
     .join('');
-  $('nav').innerHTML = steps
-    .map((s, j) => btn(s, 'show(' + j + ')', n === j ? 'active' : '', j))
+  $('nav').innerHTML = menuOrder
+    .map((j) =>
+      btn(steps[j], 'show(' + j + ')', n === j ? 'active' : '', j === 7 ? 11 : j === 8 ? 12 : j),
+    )
     .join('');
   $('crumb').textContent = steps[n];
   $('controls').innerHTML =
@@ -141,12 +145,15 @@ function show(i, top = true) {
           'Evaluasi pemilahan',
           'Laporan lokasi',
           'Panduan penggunaan',
+          'Uji harian',
+          'Belajar memilah',
         ][n] +
         '</h1><p style="overflow-wrap:anywhere">' +
         esc(d.name) +
         (d.demo ? ' • Simulasi' : '') +
         '</p></div>'
-      : '') + [overview, assess, problems, tasks, evaluation, reports, guide][n]();
+      : '') +
+    [overview, assess, problems, tasks, evaluation, reports, guide, daily, education][n]();
   if (top) {
     window.scrollTo(0, 0);
     $('nav').querySelector('.active').scrollIntoView({ inline: 'nearest', block: 'nearest' });

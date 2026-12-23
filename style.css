@@ -701,3 +701,375 @@ details {
   object-fit: contain;
   object-position: right bottom;
 }
+/* Tampilan lapangan dan panduan ilustrasi */
+body {
+  --green: #09624e;
+  --line: #dee6e1;
+  background: #f5f7f4;
+}
+aside {
+  background: #103e35;
+  color: white;
+  border: 0;
+}
+.logo {
+  color: #fff;
+}
+.eyebrow,
+.bottom small {
+  color: #b0cec3;
+}
+.bottom small {
+  border-color: #356156;
+}
+nav button {
+  background: transparent;
+  color: #d6e9df;
+  font-weight: 400;
+}
+nav button.active,
+nav button.active:hover {
+  color: #153e33;
+  background: #d5f29d;
+  font-weight: 700;
+}
+nav button:hover {
+  background: #1d564a;
+  color: #fff;
+}
+nav button .icon {
+  width: 20px;
+  height: 20px;
+}
+.tools {
+  padding-top: 15px;
+  padding-bottom: 15px;
+}
+.wrap {
+  padding-top: 24px;
+}
+.banner {
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: clamp(286px, 24vw, 380px);
+  padding: 34px 4%;
+  background:
+    linear-gradient(90deg, rgba(3, 39, 30, 0.91), rgba(5, 46, 34, 0.64) 34%, transparent 73%),
+    url(assets/panorama.webp) center 67% / cover no-repeat,
+    #0a4837;
+  color: white;
+}
+.banner h1 {
+  font-size: clamp(40px, 4vw, 60px);
+  line-height: 1.11;
+  letter-spacing: -1.7px;
+}
+.banner p {
+  color: white;
+  margin: 10px 0 24px;
+  font-size: 17px;
+}
+.banner .pill {
+  color: #dafaac;
+  background: #14382cc9;
+  letter-spacing: 1.3px;
+  font-size: 12px;
+  border: 1px solid #b5d9a966;
+}
+.banner button.primary {
+  background: #d5f29d;
+  color: #113c2e;
+}
+.banner button.primary:hover {
+  background: #ebffbf;
+}
+.ghost {
+  background: #1135278c;
+  border-color: #ffffff91;
+  color: white;
+}
+.ghost:hover {
+  background: #13392b;
+}
+.indicators {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.metric {
+  display: block;
+  text-align: left;
+  color: inherit;
+  padding: 18px;
+  box-shadow: 0 3px 9px #1c4a3005;
+}
+.metric:hover {
+  background: #fff;
+  box-shadow: 0 4px 14px #14352612;
+  border-color: #82b09f;
+}
+.metric .line {
+  font-size: 14px;
+  margin-bottom: 8px;
+  gap: 8px;
+}
+.metric .badge {
+  width: 33px;
+  height: 33px;
+  border-radius: 10px;
+}
+.metric b {
+  font-size: 29px;
+  line-height: 1.2;
+}
+.metric em {
+  color: #587267;
+  font-size: 15px;
+  font-style: normal;
+  letter-spacing: 0;
+}
+.metric small {
+  display: block;
+  font-weight: 400;
+  font-size: 13px;
+  margin-top: 6px;
+}
+.purple {
+  background: #eee8fb;
+  color: #6c50ad;
+}
+.choices {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.educationTitle {
+  margin: 28px 0 14px;
+}
+.learning article {
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+}
+.learning img {
+  display: block;
+  aspect-ratio: 1.8;
+  width: 100%;
+  object-fit: cover;
+}
+.learning article > div {
+  padding: 18px;
+}
+.learning p {
+  margin-bottom: 7px;
+}
+#practice {
+  background: #123f35;
+  color: white;
+}
+#practice small {
+  color: #d5f29d;
+}
+#practice h2 {
+  margin: 12px 0;
+}
+#practice button {
+  color: #104435;
+  background: white;
+}
+#practice button:hover {
+  background: #def5be;
+}
+.dailyStats > div {
+  background: #eaf5ef;
+  border-radius: 14px;
+  padding: 16px;
+}
+.dailyStats h2 {
+  font-size: 28px;
+  color: #09624e;
+}
+.scrollTable {
+  overflow: auto;
+}
+table {
+  border-collapse: collapse;
+  text-align: left;
+  width: 100%;
+  font-size: 14px;
+  overflow-wrap: normal;
+}
+td,
+th {
+  border-bottom: 1px solid #dce7df;
+  vertical-align: top;
+  padding: 12px;
+}
+th {
+  background: #eff5ed;
+}
+td {
+  max-width: 220px;
+  overflow-wrap: anywhere;
+  min-width: 80px;
+}
+td:first-child {
+  min-width: 140px;
+}
+dialog {
+  max-height: 93dvh;
+  overflow-y: auto;
+}
+#sample label {
+  margin: 10px 0;
+}
+#sample .fields {
+  margin: 0;
+}
+@media (max-width: 1170px) {
+  .indicators {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .metric {
+    padding: 14px 18px;
+  }
+  .metric .line {
+    display: inline-flex;
+  }
+  .metric b {
+    float: right;
+    font-size: 23px;
+  }
+  .metric small {
+    clear: both;
+    margin-top: 0;
+  }
+}
+@media (max-width: 920px) {
+  #mobileNav {
+    margin: 12px 0 15px;
+  }
+  .tools {
+    padding: 12px 4%;
+  }
+  .banner > div {
+    max-width: 63%;
+  }
+}
+@media (max-width: 760px) {
+  .metric b {
+    float: none;
+    display: block;
+  }
+  .banner {
+    padding: 25px;
+  }
+  .learning {
+    grid-template-columns: 1fr;
+  }
+  .metric .line {
+    width: 100%;
+  }
+}
+@media (max-width: 640px) {
+  .indicators {
+    gap: 9px;
+  }
+  .metric {
+    display: block;
+    padding: 12px;
+  }
+  .metric .line {
+    font-size: 13px;
+    gap: 5px;
+    flex-wrap: nowrap;
+  }
+  .metric .badge {
+    width: 24px;
+    height: 24px;
+  }
+  .metric .icon {
+    width: 15px;
+    height: 15px;
+  }
+  .metric small {
+    margin-top: 5px;
+  }
+  .banner {
+    padding: 22px 19px 145px;
+    min-height: 0;
+    background:
+      linear-gradient(to bottom, #0c3c30 0%, #0c3c30 49%, #0c3c30ba 60%, transparent 80%),
+      url(assets/panorama.webp) right bottom / 100% auto no-repeat,
+      #0c3c30;
+  }
+  .banner > div {
+    max-width: 100%;
+  }
+  .banner p {
+    margin-bottom: 15px;
+    font-size: 15px;
+  }
+  .banner button {
+    font-size: 13px;
+    padding: 9px 10px;
+  }
+  .banner .line {
+    gap: 6px;
+  }
+  .banner h1 {
+    font-size: 36px;
+  }
+  .banner .pill {
+    font-size: 11px;
+  }
+  .wrap {
+    padding-top: 16px;
+  }
+  .choices button {
+    flex: 1 1 auto;
+  }
+  .dailyStats {
+    gap: 9px;
+  }
+  #sample .fields {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 390px) {
+  .metric .badge {
+    display: none;
+  }
+  .metric .line {
+    font-size: 13px;
+  }
+  .banner {
+    padding: 18px 14px 122px;
+  }
+  .banner button {
+    font-size: 12px;
+    padding: 8px;
+  }
+}
+@media print {
+  .scrollTable {
+    overflow: visible;
+  }
+  #paper table {
+    font-size: 10px;
+    table-layout: fixed;
+  }
+  #paper td,
+  #paper th {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    padding: 5px;
+  }
+  tr {
+    break-inside: avoid;
+  }
+  thead {
+    display: table-header-group;
+  }
+}
