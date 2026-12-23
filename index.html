@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Plastic Guardian • Peta Aksi</title>
+    <meta
+      name="description"
+      content="Peta aksi untuk asesmen, penugasan, dan evaluasi pemilahan sampah per lokasi."
+    />
+    <link rel="icon" href="./logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./style.css" />
+    <!-- Urutan ini menjamin data dan fungsi tersedia sebelum aplikasi dimulai. -->
+    <script defer src="./content.js"></script>
+    <script defer src="./icons.js"></script>
+    <script defer src="./assessment.js"></script>
+    <script defer src="./dashboard.js"></script>
+    <script defer src="./evaluation.js"></script>
+    <script defer src="./reports.js"></script>
+    <script defer src="./app.js"></script>
+  </head>
+  <body>
+    <aside>
+      <div class="logo"><img src="./logo.svg" width="35" height="35" alt="" />Plastic Guardian</div>
+      <div class="eyebrow">RUANG KERJA</div>
+      <select id="mobileNav" aria-label="Menu utama" onchange="show(+this.value)"></select>
+      <nav id="nav"></nav>
+      <div class="bottom"><small id="storage"></small></div>
+    </aside>
+    <main>
+      <div class="tools">
+        <h2 id="crumb"></h2>
+        <div class="line" id="controls"></div>
+      </div>
+      <div class="wrap" id="page"></div>
+    </main>
+    <dialog id="modal"></dialog>
+    <div id="notice" role="status"></div>
+    <div id="paper"></div>
+    <noscript>Aktifkan JavaScript untuk membuka Peta Aksi.</noscript>
+  </body>
+</html>

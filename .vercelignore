@@ -1,0 +1,9 @@
+.git/
+.vercel/
+node_modules/
+.env*
+*.zip
+README.md
+*.pdf
+.DS_Store
+Thumbs.db
