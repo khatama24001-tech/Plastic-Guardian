@@ -57,7 +57,6 @@ function save() {
       ok = false;
     }
   $('storage').innerHTML = ok
-    ? icon(10) + ' Tersimpan di browser ini'
     : 'Simpan PDF sebelum keluar';
 }
 function toast(t) {
