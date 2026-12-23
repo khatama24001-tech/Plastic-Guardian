@@ -57,6 +57,7 @@ function save() {
       ok = false;
     }
   $('storage').innerHTML = ok
+    ? icon(10) + ' Tersimpan di browser ini'
     : 'Simpan PDF sebelum keluar';
 }
 function toast(t) {
@@ -100,6 +101,7 @@ function locationForm(edit = false) {
   $('modal').showModal();
 }
 steps.push('Uji harian', 'Belajar memilah');
+const menuOrder = [0, 1, 2, 3, 7, 4, 5, 8, 6];
 function show(i, top = true) {
   if (i !== n) group = -1;
   n = i;
