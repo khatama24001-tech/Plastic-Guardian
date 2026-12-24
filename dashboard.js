@@ -1,4 +1,4 @@
-// Ringkasan tugas, asesmen, dan hasil uji 20 benda.
+// Ringkasan tugas, pemeriksaan, dan hasil uji 20 benda.
 const valid = (v) => v != null && v !== '' && Number.isInteger(+v) && v >= 0 && v <= 20;
 const pct = (v) => (valid(v) ? v * 5 + '%' : '—');
 function delta(x) {
@@ -40,7 +40,7 @@ function overview() {
   return (
     '<div class=banner>' +
     '<div><span class=pill>' +
-    (d.demo ? 'SIMULASI • DATA CONTOH' : 'LOKASI PENGAMATAN') +
+    (d.demo ? 'CONTOH UNTUK LATIHAN' : 'LOKASI PENGAMATAN') +
     '</span><h1>' +
     esc(d.name) +
     '</h1><p>' +
@@ -50,8 +50,8 @@ function overview() {
         : 'Semua aspek terpenuhi. Lanjutkan pemantauan.'
       : 'Sudah diperiksa ' + count + ' dari 5 aspek pemilahan sampah.') +
     '</p><div class=line style="flex-wrap:wrap">' +
-    (ready ? go(3, 'Lihat rencana aksi') : go(1, 'Isi asesmen')) +
-    btn('Detail lokasi', 'locationForm(true)', 'ghost') +
+    (ready ? go(3, 'Lihat rencana aksi') : go(1, 'Isi pemeriksaan')) +
+    btn('Data wilayah', 'locationForm(true)', 'ghost') +
     '</div></div></div><div class="grid indicators">' +
     metric(
       1,
@@ -62,7 +62,7 @@ function overview() {
     metric(9, 'Perlu perhatian', r.length, 'Aspek belum terpenuhi', 'amber', 2) +
     metric(
       3,
-      'Aksi selesai',
+      'Kegiatan selesai',
       done + ' / ' + a.length,
       a.length -
         done +
@@ -102,7 +102,7 @@ function overview() {
               '</div></div>',
           )
           .join('')
-      : '<p class=empty>Lengkapi asesmen untuk melihat usulan tindakan.</p>' + go(1)) +
+      : '<p class=empty>Lengkapi pemeriksaan untuk melihat usulan tindakan.</p>' + go(1)) +
     '</section><section><div class=row><h2>Ketepatan pemilahan</h2>' +
     go(4, 'Evaluasi', 'link') +
     '</div><small>Jumlah yang tepat dari 20 benda</small>' +
@@ -110,7 +110,7 @@ function overview() {
       ? chart(d)
       : '<p class=empty>Belum ada pengamatan. Catat jumlah benda yang masuk ke wadah yang tepat.</p>' +
         go(4, 'Catat hasil')) +
-    '</section></div><section class="row"><div><h2>Uji harian</h2><small>' +
+    '</section></div><section class="row"><div><h2>Pengamatan harian</h2><small>' +
     observations().length +
     ' pengamatan • 20 benda per uji</small></div>' +
     go(7, 'Buka catatan') +

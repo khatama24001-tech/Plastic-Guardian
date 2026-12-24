@@ -1,19 +1,29 @@
-// Panduan asesmen formatif, bukan indeks resmi. Lima indikator per dimensi.
+const temuan = [
+'Warga kesulitan mengenali sampah organik','Warga belum tahu bahan yang diterima pengepul','Warga kesulitan mengenali sampah sisa','Kemasan belum dikosongkan dengan benar','Alasan memilah sampah belum dipahami',
+'Sampah masih tercampur sejak dibuang','Sampah masuk ke wadah yang salah','Bahan daur ulang masih kotor','Waktu penyerahan belum sesuai jadwal','Warga belum rutin ikut kegiatan',
+'Wadah terpisah belum tersedia di semua titik','Label wadah sulit dipahami','Wadah penuh sebelum sampah diangkut','Wadah sulit dijangkau','Ada wadah yang rusak',
+'Pengumpulan sering terlambat','Sampah tercampur lagi saat diangkut','Sebagian sampah organik belum diolah','Bahan daur ulang belum sampai ke pengepul','Penyerahan sampah sisa belum teratur',
+'Ada tugas tanpa penanggung jawab','Petugas belum memahami tugasnya','Tim belum rutin membahas kendala','Warga belum cukup dilibatkan','Keluhan belum ditindaklanjuti',
+'Biaya rutin belum tertutup','Pengeluaran belum tercatat lengkap','Dana kegiatan berikutnya belum pasti','Harga jual sampah belum diketahui','Hasil penjualan belum dilaporkan',
+'Aturan memilah belum disepakati','Panduan pengumpulan belum lengkap','Petugas belum mengikuti panduan kerja','Aturan belum sampai ke warga','Aturan belum ditinjau secara rutin',
+'Jadwal sulit ditemukan','Jumlah sampah belum dicatat rutin','Catatan belum dibagi menurut jenis sampah','Hasil pemantauan belum dibagikan','Catatan belum dipakai untuk perbaikan'
+];
+// Panduan pemeriksaan formatif, bukan indeks resmi. Lima indikator per dimensi.
 const dims = [
-  'Literasi',
-  'Perilaku',
-  'Infrastruktur',
-  'Operasional',
-  'Kelembagaan',
-  'Ekonomi',
-  'Kebijakan',
+  'Pemahaman',
+  'Kebiasaan',
+  'Fasilitas',
+  'Pengelolaan',
+  'Kerja tim',
+  'Keuangan',
+  'Aturan',
   'Informasi',
 ];
 const criteria = [
   'Warga mengenali sampah organik|Minta tiga contoh dari kegiatan dapur.',
   'Warga mengenali bahan daur ulang|Bandingkan jawaban dengan daftar penerimaan mitra.',
-  'Warga mengenali residu|Uji dengan tisu kotor dan saset setempat.',
-  'Warga memahami persiapan kemasan|Minta demonstrasi mengosongkan botol.',
+  'Warga mengenali sampah yang tidak bisa diolah di sini|Uji dengan tisu kotor dan saset setempat.',
+  'Warga memahami persiapan kemasan|Minta warga memperagakan cara mengosongkan botol.',
   'Warga memahami tujuan pemilahan|Tanyakan dampak sampah tercampur pada pengolahan.',
   'Pemilahan dimulai di sumber|Amati rumah atau unit usaha yang memisahkan sampah.',
   'Wadah digunakan sesuai kategori|Periksa benda yang masuk ke setiap wadah.',
@@ -28,10 +38,10 @@ const criteria = [
   'Pengumpulan berlangsung tepat waktu|Bandingkan waktu aktual dan jadwal.',
   'Pemilahan terjaga selama pengangkutan|Ikuti muatan dari titik asal hingga penyerahan.',
   'Tersedia jalur pengolahan organik|Periksa tujuan akhir dan bukti penerimaan.',
-  'Material tersalurkan ke mitra|Periksa catatan penimbangan atau penerimaan.',
-  'Residu diserahkan ke layanan setempat|Konfirmasi penerima dan jadwal residu.',
+  'Bahan daur ulang sampai ke pengepul|Periksa catatan penimbangan atau penerimaan.',
+  'Residu diserahkan ke layanan setempat|Tanyakan siapa yang menerima residu dan kapan diangkut.',
   'Tugas memiliki penanggung jawab|Periksa pembagian tugas per titik.',
-  'Petugas memahami peran|Minta petugas menjelaskan tanggung jawabnya.',
+  'Petugas memahami tugasnya|Minta petugas menjelaskan tanggung jawabnya.',
   'Koordinasi rutin berjalan|Periksa catatan rapat dan keputusan.',
   'Warga terlibat dalam perencanaan|Tanyakan siapa yang terwakili dalam musyawarah.',
   'Keluhan ditindaklanjuti|Telusuri laporan hingga penyelesaian.',
@@ -41,8 +51,8 @@ const criteria = [
   'Nilai jual material diketahui|Cocokkan harga yang dicatat dengan mitra.',
   'Manfaat ekonomi dilaporkan|Periksa pembagian dan pelaporan hasil.',
   'Aturan pemilahan disepakati|Periksa kesepakatan warga dan pengelola.',
-  'SOP pengumpulan tersedia|Periksa instruksi untuk tiap aliran sampah.',
-  'SOP diterapkan saat bekerja|Amati pelaksanaan langkah kerja.',
+  'Tersedia panduan pengumpulan sampah|Periksa instruksi untuk tiap aliran sampah.',
+  'Petugas mengikuti panduan kerja|Amati pelaksanaan langkah kerja.',
   'Aturan disosialisasikan|Tanyakan bagian aturan yang diketahui pengguna.',
   'Ada peninjauan aturan berkala|Periksa jadwal dan bukti revisi.',
   'Jadwal mudah diakses|Cari informasi jadwal pada media yang digunakan warga.',
@@ -56,24 +66,24 @@ const profile = [
   'Kabupaten / kota',
   'Luas (ha)',
   'Penduduk (jiwa)',
-  'Jumlah KK',
-  'Karakteristik permukiman',
-  'Timbulan (kg/hari)',
-  'Jenis dominan',
-  'Jumlah fasilitas',
+  'Jumlah keluarga',
+  'Gambaran permukiman',
+  'Perkiraan berat sampah per hari (kg)',
+  'Jenis sampah terbanyak',
+  'Jumlah tempat pengumpulan sampah',
   'Bank sampah / mitra',
-  'TPS / TPS3R',
+  'Tempat penampungan atau pengolahan sampah',
   'Alur dan jadwal angkut',
   'Dana tersedia (Rp)',
-  'Pemangku kepentingan',
-  'Sumber data dan dokumentasi',
+  'Pihak yang terlibat',
+  'Sumber data dan waktu pengamatan',
 ];
 // Kegiatan, metode, pelaksana, indikator, target usulan, biaya simulasi, hari, orang, sarana.
 const library = [
   [
     'Pemetaan pengetahuan',
     'Uji contoh benda, bahas jawaban keliru, lalu ulangi tes.',
-    'Fasilitator',
+    'Pendamping',
     4,
     '80% benar',
     50000,
@@ -152,7 +162,7 @@ const library = [
     'Sepakati tujuan tiap kategori, gunakan sekat dan periksa saat serah terima.',
     'Mitra angkut',
     3,
-    'Kontaminasi maksimal 10%',
+    'Sampah yang salah wadah maksimal 10%',
     750000,
     21,
     3,
@@ -160,7 +170,7 @@ const library = [
   ],
   [
     'Peta tanggung jawab',
-    'Daftar tugas, sepakati satu PIC per tugas dan cek mingguan.',
+    'Daftar tugas, sepakati satu penanggung jawab per tugas dan cek mingguan.',
     'Ketua tim',
     12,
     '90% tugas selesai',
@@ -203,7 +213,7 @@ const library = [
     'Timbangan',
   ],
   [
-    'Susun SOP ringkas',
+    'Buat panduan kerja singkat',
     'Petakan alur, sepakati aturan satu halaman dan uji di satu titik.',
     'Pengurus wilayah',
     6,
@@ -214,8 +224,8 @@ const library = [
     'Papan informasi',
   ],
   [
-    'Tinjau penerapan SOP',
-    'Observasi proses, bahas penyimpangan dan revisi SOP bersama.',
+    'Tinjau penerapan panduan kerja',
+    'Amati cara kerja petugas. Bahas kendala dan perbaiki panduan bersama.',
     'Tim pengawas',
     13,
     '90% tindak lanjut tepat waktu',
@@ -272,6 +282,8 @@ function setup(x) {
   };
   if (x.demo) {
     let a = x.area;
+    x.fac ||= 'Tim pendamping';
+    x.day ||= '2026-12-07';
     a.profile = [
       'Cibiru',
       'Kota Bandung',
@@ -339,7 +351,7 @@ function setup(x) {
 function issue(ref = 0) {
   return {
     ref,
-    title: 'Kendala • ' + criteria[ref][0],
+    title: 'Kendala • ' + temuan[ref],
     evidence: '',
     chain: [],
     causes: [],
@@ -387,7 +399,7 @@ const table = (headers, body) =>
   `<div class="scrollTable"><table><thead><tr>${headers.map((t) => '<th>' + t + '</th>').join('')}</tr></thead><tbody>${body.map((row) => '<tr>' + row.map((t) => '<td>' + t + '</td>').join('') + '</tr>').join('')}</tbody></table></div>`;
 const jump = (i, t) => btn(t, 'show(' + i + ')', 'link');
 function region() {
-  return `<section><div class=row><h2>${esc(d.name)}</h2>${btn('Ubah nama, fasilitator & tanggal', 'locationForm(true)')}</div><p>${val(d.fac)} • ${val(d.day)}</p><div class=fields>${profile.map((t, i) => input(t, 'd.area.profile[' + i + ']', area().profile[i], [2, 3, 4, 6, 8, 12].includes(i) ? 'number' : 'text')).join('')}</div><p>Kosongkan data yang belum diketahui. Catat sumber, periode, dan asumsi estimasi. Foto kondisi dapat disimpan di Evaluasi.</p>${go(1, 'Mulai asesmen')}</section>`;
+  return `<section><div class=row><h2>${esc(d.name)}</h2>${btn('Ubah data dasar', 'locationForm(true)')}</div><p>${val(d.fac)} • ${tanggal(d.day)}</p><div class=fields>${profile.map((t, i) => input(t, 'd.area.profile[' + i + ']', area().profile[i], [2, 3, 4, 6, 8, 12].includes(i) ? 'number' : 'text')).join('')}</div><p>Kosongkan bagian yang belum diketahui. Jika memakai perkiraan, tulis sumber dan tanggalnya. Tambahkan foto lewat menu Evaluasi.</p>${go(1, 'Mulai pemeriksaan')}</section>`;
 }
 
 function chartArea(a) {
@@ -395,18 +407,18 @@ function chartArea(a) {
     pt = (i, r) =>
       [145 + Math.sin((i * Math.PI) / 4) * r, 125 - Math.cos((i * Math.PI) / 4) * r].join(','),
     poly = (r) => s.map((v, i) => pt(i, r)).join(' ');
-  return `<div class="duo"><svg viewBox="0 0 290 250" role=img aria-label="Profil kesiapan delapan dimensi">${[100, 75, 50, 25].map((r) => `<polygon points="${poly(r)}" stroke="#b4d6c6" fill="#eff8ed"/>`).join('')}${s.map((v, i) => `<line x1="145" y1="125" x2="${pt(i, 100).split(',')[0]}" y2="${pt(i, 100).split(',')[1]}" stroke="#b4d6c6"/><text x="${pt(i, 115).split(',')[0]}" y="${pt(i, 115).split(',')[1]}" text-anchor="middle" font-size="10" fill="#165643">${i + 1}</text>`).join('')}${s.every((v) => v.count) ? `<polygon points="${s.map((v, i) => pt(i, v.score)).join(' ')}" fill="#70c89777" stroke="#087655" stroke-width="2"/>` : '<text x="145" y="126" text-anchor="middle" font-size="11">Isi tiap dimensi</text>'}</svg><div>${s.map((v, i) => `<div class="stat"><span>${i + 1}. ${v.name}</span><progress max=100 value="${v.score || 0}"></progress><b>${val(v.score)}</b><small>${v.count}/${v.need}</small></div>`).join('')}</div></div><small>Indeks 0–100 = (rata-rata skor − 1) × 25. Angka kanan menunjukkan jumlah dinilai / relevan. Hasil sementara bila belum lengkap. Jawaban yang belum diketahui, kosong atau tidak relevan tidak masuk rata-rata.</small>`;
+  return `<div class="duo"><svg viewBox="0 0 290 250" role=img aria-label="Grafik kesiapan wilayah">${[100, 75, 50, 25].map((r) => `<polygon points="${poly(r)}" stroke="#b4d6c6" fill="#eff8ed"/>`).join('')}${s.map((v, i) => `<line x1="145" y1="125" x2="${pt(i, 100).split(',')[0]}" y2="${pt(i, 100).split(',')[1]}" stroke="#b4d6c6"/><text x="${pt(i, 115).split(',')[0]}" y="${pt(i, 115).split(',')[1]}" text-anchor="middle" font-size="10" fill="#165643">${i + 1}</text>`).join('')}${s.every((v) => v.count) ? `<polygon points="${s.map((v, i) => pt(i, v.score)).join(' ')}" fill="#70c89777" stroke="#087655" stroke-width="2"/>` : '<text x="145" y="126" text-anchor="middle" font-size="11">Lengkapi tiap bagian</text>'}</svg><div>${s.map((v, i) => `<div class="stat"><span>${i + 1}. ${v.name}</span><progress max=100 value="${v.score || 0}"></progress><b>${val(v.score)}</b><small>${v.count}/${v.need}</small></div>`).join('')}</div></div><small>Nilai mendekati 100 berarti kondisi lebih siap. Angka 3/5 berarti tiga dari lima pertanyaan yang sesuai sudah dinilai. Jawaban kosong atau belum diketahui tidak dihitung sebagai nol.</small>`;
 }
 function home() {
   let a = area(),
     count = a.ratings.filter((v) => v !== null).length,
     top = a.issues[a.lead],
     next = count < 40 ? 1 : !a.issues.length ? 2 : !top ? 10 : !a.actions.length ? 11 : 3;
-  return `<div class=banner><div><span class=pill>${d.demo ? 'SIMULASI • DATA CONTOH' : 'WILAYAH DAMPINGAN'}</span><h1>${esc(d.name)}</h1><p>${top ? 'Prioritas • ' + esc(top.title) : 'Dari bukti lapangan ke rencana aksi bersama.'}</p><div class=line style="flex-wrap:wrap">${go(next, ['', 'Lanjut asesmen', 'Tinjau temuan', 'Pantau aksi'][next] || steps[next])}${go(9, 'Profil wilayah', 'ghost')}</div></div></div><div class="grid indicators">${metric(1, 'Asesmen', count + ' / 40', 'Indikator dijawab', '', 1)}${metric(2, 'Masalah', a.issues.length, 'Tinjau akar penyebab', 'blue', 2)}${metric(3, 'Aksi selesai', a.actions.filter((p) => p.status === states[2]).length + ' / ' + a.actions.length, 'Jadwal dan anggaran', '', 3)}${metric(4, 'Evaluasi', calc(d).filled + ' / 20', 'Indikator lengkap', '', 4)}</div><section><div class=row><h2>Kesiapan wilayah</h2>${jump(12, 'Bandingkan wilayah →')}</div>${chartArea(a)}</section><section><div class=row><h2>Daftar prioritas</h2>${jump(10, 'Nilai USG →')}</div>${rankTable()}</section>${legacy()}`;
+  return `<div class=banner><div><span class=pill>${d.demo ? 'CONTOH UNTUK LATIHAN' : 'WILAYAH DAMPINGAN'}</span><h1>${esc(d.name)}</h1><p>${top ? 'Prioritas • ' + esc(top.title) : 'Periksa kondisi pemilahan sampah dan tentukan langkah bersama.'}</p><div class=line style="flex-wrap:wrap">${go(next, ['', 'Lanjutkan pemeriksaan', 'Tinjau temuan', 'Lihat rencana aksi'][next] || steps[next])}${go(9, 'Profil wilayah', 'ghost')}</div></div></div>${d.demo?'<div class="startcard"><div><b>Ini contoh pengisian.</b><br>Gunakan Desa A untuk latihan. Mulai catatan terpisah untuk wilayah yang Anda dampingi.</div>'+btn('Mulai wilayah saya','locationForm()','primary')+'</div>':nextStep(a)}<div class="grid indicators">${metric(1, 'Cek kondisi', count + ' / 40', 'Pertanyaan dijawab', '', 1)}${metric(2, 'Masalah', a.issues.length, 'Telusuri penyebabnya', 'blue', 2)}${metric(3, 'Kegiatan selesai', a.actions.filter((p) => p.status === states[2]).length + ' / ' + a.actions.length, 'Jadwal dan anggaran', '', 3)}${metric(4, 'Evaluasi', calc(d).filled + ' / 20', 'Hasil sudah lengkap', '', 4)}</div><section><div class=row><h2>Kesiapan wilayah</h2>${jump(12, 'Bandingkan wilayah →')}</div>${chartArea(a)}</section><section><div class=row><h2>Daftar prioritas</h2>${jump(10, 'Tentukan prioritas →')}</div>${rankTable()}</section>${d.demo?'':legacy()}`;
 }
 function legacy() {
   return d.q.some((v) => v != null) || ids().length
-    ? `<section><details><summary>Arsip versi lama • 5 aspek & tugas</summary>${table(
+    ? `<section><details><summary>Lihat catatan dan tugas sebelumnya</summary>${table(
         ['Aspek', 'Hasil', 'Bukti'],
         d.q.map((v, i) => [topics[i][0], opts[v] || '—', val(d.evidence[i])]),
       )}${ids()
@@ -416,20 +428,20 @@ function legacy() {
         })
         .join(
           '',
-        )}<small>Skala lama disimpan terpisah. Konfirmasi kembali temuan dengan instrumen baru.</small></details></section>`
+        )}<small>Data lama tetap tersimpan. Periksa kembali kondisi wilayah dengan pertanyaan yang baru.</small></details></section>`
     : '';
 }
 function testArea() {
   let a = area();
-  return `<section><div class=row><h2>${a.ratings.filter((x) => x !== null).length} dari 40 dijawab</h2>${jump(9, 'Profil wilayah')}</div><div class="filters">${dims.map((t, i) => btn(t + ' ' + a.ratings.slice(i * 5, i * 5 + 5).filter((x) => x !== null).length + '/5', 'dim=' + i + ';show(1,false)', dim === i ? 'active' : '')).join('')}</div><div class=hint>Gunakan proporsi kasus yang memenuhi indikator pada sampel yang dicatat. 1 = 0%, 2 = 1–25%, 3 = 26–50%, 4 = 51–89%, 5 = 90–100% secara konsisten. Jika hanya satu pemeriksaan ya/tidak, gunakan 5 atau 1 dan catat keterbatasannya. Bulatkan persentase ke satuan terdekat.</div>${criteria
+  return `<section><div class=row><h2>${a.ratings.filter((x) => x !== null).length} dari 40 dijawab</h2>${jump(9, 'Profil wilayah')}</div><div class="filters">${dims.map((t, i) => btn(t + ' ' + a.ratings.slice(i * 5, i * 5 + 5).filter((x) => x !== null).length + '/5', 'dim=' + i + ';show(1,false)', dim === i ? 'active' : '')).join('')}</div><div class=hint><b>Bagaimana cara memberi nilai?</b><p>Hitung berapa banyak yang memenuhi kondisi di bawah. Misalnya, jika 6 dari 10 rumah memilah sampah, pilih nilai 4 karena 60% rumah sudah memilah.</p><details><summary>Lihat aturan penilaian</summary>Untuk satu pemeriksaan dengan jawaban ya atau tidak, pilih 5 jika ya dan 1 jika tidak. Catat apa yang Anda periksa. Pilih “Belum diketahui” jika bukti belum cukup. Pilih “Tidak relevan” jika pertanyaan tidak sesuai dengan wilayah ini.</details></div>${criteria
     .slice(dim * 5, dim * 5 + 5)
     .map(([t, b], j) => {
       let i = dim * 5 + j;
-      return `<div class=item><h3>${i + 1}. ${t}</h3><p>${b}</p><div class=options>${rubric.map((o, k) => btn((k < 5 ? k + 1 + ' · ' : '') + o, 'rate(' + i + ',' + (k + 1) + ')', a.ratings[i] === k + 1 ? 'primary' : '')).join('')}</div>${input('Bukti • sumber, jumlah, periode atau alasan pengecualian', 'd.area.proof[' + i + ']', a.proof[i])}</div>`;
+      return `<div class=item><h3>${i + 1}. ${t}</h3><p>${b}</p><div class=options>${rubric.map((o, k) => btn((k < 5 ? (k + 1) + ' · ' + ['0%', '1–25%', '26–50%', '51–89%', '90–100%'][k] : o), 'rate(' + i + ',' + (k + 1) + ')', a.ratings[i] === k + 1 ? 'primary' : '')).join('')}</div>${input('Catatan bukti, jumlah dan tanggal pengamatan', 'd.area.proof[' + i + ']', a.proof[i])}</div>`;
     })
     .join(
       '',
-    )}<div class=row>${go(2, 'Tinjau masalah', 'link')}${dim < 7 ? btn('Berikutnya • ' + dims[dim + 1], 'dim++;show(1)', 'primary') : go(2)}</div><small>Klik kembali pilihan untuk membatalkan jawaban.</small></section>`;
+    )}<div class=row>${go(2, 'Tinjau masalah', 'link')}${dim < 7 ? btn('Lanjut ke ' + dims[dim + 1], 'dim++;show(1)', 'primary') : go(2)}</div><small>Klik kembali pilihan untuk membatalkan jawaban.</small></section>`;
 }
 function rate(i, v) {
   let a = area();
@@ -448,7 +460,7 @@ function makeIssue(ref) {
     v.title = 'Temuan lain ' + (a.issues.length + 1);
     v.ref = -1;
   } else {
-    v.title = 'Perlu ditinjau • ' + criteria[ref][0];
+    v.title = temuan[ref];
     v.evidence = a.proof[ref] || '';
   }
   openIssue(a.issues.push(v) - 1);
@@ -464,14 +476,14 @@ function diagnosis() {
       .map((v, i) => [i, v])
       .filter(([i, v]) => v >= 1 && v <= 3)
       .sort((a, b) => a[1] - b[1]);
-  return `<section><div class=row><h2>Temuan untuk dibahas</h2>${btn('+ Temuan lain', 'makeIssue(-1)')}</div><p>Skor 1–3 memicu usulan pemeriksaan. Konfirmasi bukti dan tulis masalah dengan kalimat sendiri. Salinan temuan tetap tersimpan jika asesmen berubah.</p><details ${!a.issues.length ? 'open' : ''}><summary>${gaps.length} indikator perlu ditinjau • ${a.ratings.filter((v) => v === 6 || v === null).length} belum diketahui atau kosong</summary>${
+  return `<section><div class=row><h2>Masalah yang perlu dibahas</h2>${btn('+ Temuan lain', 'makeIssue(-1)')}</div><p>Daftar ini berisi dugaan masalah dari jawaban bernilai 1 sampai 3. Pilih Telusuri, lalu periksa dugaan tersebut bersama warga atau petugas. Catatan yang sudah dibuat tetap tersimpan jika nilai berubah.</p><details ${!a.issues.length ? 'open' : ''}><summary>${gaps.length} hal perlu diperiksa • ${a.ratings.filter((v) => v === 6 || v === null).length} belum diketahui atau kosong</summary>${
     gaps
       .map(([i, r]) => {
         let k = a.issues.findIndex((u) => u.ref === i);
-        return `<div class="item row"><div><b>${r}/5 • ${criteria[i][0]}</b><br>${val(a.proof[i])}</div>${k < 0 ? btn('Analisis', 'makeIssue(' + i + ')') : btn('Buka', 'openIssue(' + k + ')')}</div>`;
+        return `<div class="item row"><div><b>${r}/5 • ${temuan[i]}</b><br>${val(a.proof[i])}</div>${k < 0 ? btn('Telusuri', 'makeIssue(' + i + ')') : btn('Buka', 'openIssue(' + k + ')')}</div>`;
       })
       .join('') || go(1)
-  }</details></section>${v ? `<section id=casepg><div class=row><h2>Analisis akar masalah</h2>${go(10, 'Prioritas USG')}</div><div class=options>${a.issues.map((p, i) => btn(esc(p.title), 'openIssue(' + i + ')', sel === i ? 'primary' : '')).join('')}</div>${input('Rumusan masalah', e + '.title', v.title)}${input('Bukti lapangan', e + '.evidence', v.evidence)}<h3>5 Whys</h3><p>Tanyakan mengapa pada jawaban sebelumnya. Berhenti bila bukti tidak cukup.</p>${[0, 1, 2, 3, 4].map((i) => input('Mengapa ' + (i + 1) + '?', e + '.chain[' + i + ']', v.chain[i])).join('')}<h3>Fishbone • kemungkinan penyebab</h3><div class=fields>${dims.map((t, i) => input(t, e + '.causes[' + i + ']', v.causes[i])).join('')}</div><div class=fields><label>Dimensi penyebab utama<select onchange="${e}.branch=+this.value;show(2,false)">${dims.map((t, i) => `<option value="${i}" ${+v.branch === i ? 'selected' : ''}>${t}</option>`).join('')}</select></label>${input('Akar masalah', e + '.root', v.root)}${input('Sumber validasi dan tanggal', e + '.source', v.source)}${selectBox('Validasi mitra', e + '.confirmed', v.confirmed, ['Belum diuji', 'Disepakati', 'Perlu revisi'])}</div>${btn('Perbarui diagram', 'show(2,false)', 'link')}${fish(v)}<div class=row>${btn('Hapus temuan', 'delIssue()', 'link')}${go(10)}</div></section>` : ''}`;
+  }</details></section>${v ? `<section id=casepg><div class=row><h2>Mengapa masalah ini terjadi?</h2>${go(10, 'Pilih prioritas')}</div><div class=options>${a.issues.map((p, i) => btn(esc(p.title), 'openIssue(' + i + ')', sel === i ? 'primary' : '')).join('')}</div>${input('Masalah apa yang ditemukan?', e + '.title', v.title)}${input('Apa buktinya?', e + '.evidence', v.evidence)}<h3>Telusuri penyebabnya</h3><p>Mulai dari kejadian yang terlihat. Tanyakan lagi mengapa hal itu terjadi. Tidak semua kolom harus diisi. Berhenti jika belum ada bukti.</p>${[0, 1, 2, 3, 4].map((i) => input(['Apa yang menyebabkan masalah ini?', 'Mengapa hal itu terjadi?', 'Apa penyebab dari jawaban kedua?', 'Mengapa kondisi itu masih terjadi?', 'Apa lagi yang mendasarinya?'][i], e + '.chain[' + i + ']', v.chain[i])).join('')}<h3>Kelompokkan dugaan penyebab</h3><div class=fields>${dims.map((t, i) => input(t, e + '.causes[' + i + ']', v.causes[i])).join('')}</div><div class=fields><label>Bagian yang paling terkait<select onchange="${e}.branch=+this.value;show(2,false)">${dims.map((t, i) => `<option value="${i}" ${+v.branch === i ? 'selected' : ''}>${t}</option>`).join('')}</select></label>${input('Akar masalah', e + '.root', v.root)}${input('Siapa yang mengonfirmasi dan kapan?', e + '.source', v.source)}${selectBox('Kesepakatan dengan mitra', e + '.confirmed', v.confirmed, ['Belum diuji', 'Disepakati', 'Perlu revisi'])}</div>${btn('Lihat ringkasan penyebab', 'show(2,false)', 'link')}${fish(v)}<div class=row>${btn('Hapus temuan', 'delIssue()', 'link')}${go(10)}</div></section>` : ''}`;
 }
 function delIssue() {
   let a = area();
@@ -491,18 +503,18 @@ function delIssue() {
 }
 function rankTable(edit = false) {
   return !area().issues.length
-    ? go(2, 'Buka peta masalah')
+    ? '<p>Belum ada masalah yang dicatat. Buka Peta masalah untuk meninjau hasil pemeriksaan atau menambahkan temuan.</p>'+go(2, 'Buka peta masalah')
     : table(
-        ['Masalah', 'U', 'S', 'G', 'Total', edit ? 'Pilih' : 'Status'],
+        ['Masalah', 'Mendesak', 'Dampak', 'Risiko memburuk', 'Jumlah', edit ? 'Pilih' : 'Status'],
         ranking().map(({ i, v, total }) => [
           esc(v.title) + (area().lead === i ? ' ★' : ''),
           ...[v.u, v.s, v.g, total].map(val),
-          edit ? btn('Utamakan', 'setLead(' + i + ')') : esc(v.confirmed),
+          edit ? (total===null?'<small>Isi tiga nilai</small>':btn(area().lead===i?'Dipilih':'Pilih', 'setLead(' + i + ')',area().lead===i?'primary':'')) : esc(v.confirmed),
         ]),
       );
 }
 function setLead(i) {
-  if (!sumUSG(area().issues[i])) return toast('Lengkapi tiga skor USG.');
+  if (!sumUSG(area().issues[i])) return toast('Beri nilai untuk ketiga pertanyaan terlebih dahulu.');
   if (i !== area().lead) area().whyPick = '';
   area().lead = i;
   sel = i;
@@ -510,10 +522,10 @@ function setLead(i) {
 }
 function usg() {
   let a = area();
-  return `<section><h2>Urutan pembahasan</h2><p>U = urgensi penanganan, S = besarnya dampak, G = potensi memburuk. Nilai 1 rendah hingga 5 tinggi. Total U + S + G, maksimum 15. Skor sama berarti setara. Bintang menunjukkan prioritas pilihan tim. Tinjau kembali pilihan saat skor berubah.</p>${rankTable(true)}${a.lead !== null ? input('Alasan keputusan tim', 'd.area.whyPick', a.whyPick) + go(11, 'Pilih solusi') : ''}</section>${a.issues
+  return `<section><h2>Masalah mana yang perlu didahulukan?</h2><p>Beri nilai 1 (rendah) sampai 5 (tinggi) untuk setiap pertanyaan di bawah tabel. Jumlah tertinggi adalah 15. Jika dua masalah mendapat nilai sama, diskusikan mana yang perlu didahulukan. Pilih satu masalah dan catat alasannya. Tanda ★ menunjukkan pilihan tim.</p>${rankTable(true)}${a.lead !== null ? input('Mengapa masalah ini dipilih?', 'd.area.whyPick', a.whyPick) + go(11, 'Pilih solusi') : ''}</section>${a.issues
     .map((v, i) => {
       let e = 'd.area.issues[' + i + ']';
-      return `<section><div class=row><h2>${esc(v.title)}</h2>${btn('Periksa bukti', 'openIssue(' + i + ')', 'link')}</div><p>${val(v.root)} • ${esc(v.confirmed)}</p><div class=fields>${['Urgensi', 'Dampak', 'Potensi memburuk'].map((t, j) => selectBox(t, e + '.' + 'usg'[j], v['usg'[j]], ['', 1, 2, 3, 4, 5], 'recheckLead(' + i + ')')).join('')}${input('Alasan dan bukti skor', e + '.reason', v.reason)}</div></section>`;
+      return `<section><div class=row><h2>${esc(v.title)}</h2>${btn('Periksa bukti', 'openIssue(' + i + ')', 'link')}</div><p>${val(v.root)} • ${esc(v.confirmed)}</p><div class=fields>${['Seberapa cepat perlu ditangani?', 'Seberapa besar dampaknya?', 'Seberapa mungkin masalah memburuk?'].map((t, j) => selectBox(t, e + '.' + 'usg'[j], v['usg'[j]], ['', 1, 2, 3, 4, 5], 'recheckLead(' + i + ')')).join('')}${input('Apa alasan tim memberikan nilai ini?', e + '.reason', v.reason)}</div></section>`;
     })
     .join('')}`;
 }
@@ -546,9 +558,9 @@ function buildAction(id, j) {
 let limit = ['', '', '', ''];
 function solutions() {
   let a = area();
-  if (!a.issues.length) return '<section>' + go(2, 'Catat masalah terlebih dahulu') + '</section>';
+  if (!a.issues.length) return '<section><h2>Mulai dari satu masalah</h2><p>Buka Peta masalah, pilih temuan yang ingin dibahas atau tambahkan masalah lain. Setelah itu, Anda dapat memilih kegiatan.</p>' + go(2, 'Buka peta masalah') + '</section>';
   let v = a.issues[sel];
-  return `<section><h2>Alternatif intervensi</h2><label>Masalah yang ditangani<select onchange="sel=+this.value;show(11,false)">${a.issues.map((p, i) => `<option value="${i}" ${sel === i ? 'selected' : ''}>${esc(p.title)}</option>`).join('')}</select></label><p>Akar masalah • ${val(v.root)} (${esc(v.confirmed)})</p><div class=hint>Saran mengikuti dimensi penyebab. Periksa kecocokan dengan mitra. Seluruh biaya, tenaga, durasi dan target adalah asumsi awal yang bisa diedit.</div><div class=fields>${['Maksimum biaya (Rp)', 'Maksimum hari', 'Jumlah orang tersedia', 'Cari kegiatan atau sarana'].map((t, i) => input(t, 'limit[' + i + ']', limit[i], i === 3 ? 'text' : 'number')).join('')}</div><div class=row>${btn('Terapkan filter', 'show(11,false)', 'primary')}${btn('Reset', 'limit=Array(4).fill(&quot;&quot;);show(11,false)')}</div></section><div class="row title"><h2>Daftar solusi</h2>${btn('+ Rencana mandiri', 'createAction(-1)')}</div><div class="catalog">${
+  return `<section><h2>Kegiatan apa yang sesuai?</h2><label>Masalah yang ditangani<select onchange="sel=+this.value;show(11,false)">${a.issues.map((p, i) => `<option value="${i}" ${sel === i ? 'selected' : ''}>${esc(p.title)}</option>`).join('')}</select></label><p>Penyebab utama • ${val(v.root)} (${esc(v.confirmed)})</p><div class=hint>Kegiatan yang sesuai dengan penyebab masalah muncul lebih dulu. Biaya, waktu, jumlah orang dan target masih berupa contoh. Sesuaikan bersama pengelola setempat.</div><div class=fields>${['Batas biaya (Rp)', 'Batas waktu (hari)', 'Jumlah orang tersedia', 'Cari kegiatan atau sarana'].map((t, i) => input(t, 'limit[' + i + ']', limit[i], i === 3 ? 'text' : 'number')).join('')}</div><div class=row>${btn('Cari kegiatan', 'show(11,false)', 'primary')}${btn('Hapus pilihan', 'limit=Array(4).fill(&quot;&quot;);show(11,false)')}</div></section><div class="row title"><h2>Daftar solusi</h2>${btn('+ Susun kegiatan sendiri', 'createAction(-1)')}</div><div class="catalog">${
     library
       .map((p, j) => ({ p, j, match: Math.floor(j / 2) === +v.branch }))
       .filter(
@@ -561,7 +573,7 @@ function solutions() {
         ({ p, j, match }) =>
           `<section><span class=pill>${match ? 'Terkait • ' : ''}${dims[Math.floor(j / 2)]}</span><h2>${p[0]}</h2><p>${p[1]}</p><b>${rup(p[5])} • ${p[6]} hari • ${p[7]} orang</b><p>${p[8]} • ${p[2]}<br>Usulan target • ${p[4]}</p>${btn('Buat rencana', 'createAction(' + j + ')', 'primary')}</section>`,
       )
-      .join('') || '<section>Tidak ada pilihan. Longgarkan filter.</section>'
+      .join('') || '<section>Belum ada kegiatan yang sesuai. Coba ubah batas biaya, waktu atau jumlah orang.</section>'
   }</div>`;
 }
 function createAction(j) {
@@ -600,15 +612,15 @@ const fieldsPG = {
   who: 'Penanggung jawab',
   partner: 'Mitra',
   start: 'Tanggal mulai',
-  days: 'Durasi (hari)',
+  days: 'Lama kegiatan (hari)',
   cost: 'Biaya (Rp)',
   people: 'Jumlah orang',
   tools: 'Sarana',
-  check: 'Jadwal pemeriksaan',
+  check: 'Tanggal pemeriksaan',
   risk: 'Risiko',
-  prevent: 'Mitigasi',
+  prevent: 'Cara mengurangi risiko',
   target: 'Target',
-  method: 'Metode evaluasi',
+  method: 'Cara mengukur hasil',
   result: 'Hasil pemeriksaan dan tindak lanjut',
 };
 function timeline() {
@@ -620,12 +632,12 @@ function timeline() {
     lo = Math.min(...dates),
     span = Math.max(...dates) - lo,
     total = p.reduce((s, r) => s + Number(r.cost), 0);
-  return `<section><h2>Jadwal dan rencana anggaran</h2><p>Subtotal • ${rup(total)} ${p.some((x) => x.cost === '') ? '(belum lengkap)' : ''} ${present(a.profile[12]) ? ' • Dana ' + rup(a.profile[12]) + ' • Selisih ' + rup(+a.profile[12] - total) : ''}</p>${table(
-    ['Program', 'Mulai', 'Selesai', 'Rentang', 'Biaya', 'Status'],
+  return `<section><h2>Jadwal dan rencana anggaran</h2><p>Total biaya • ${rup(total)} ${p.some((x) => x.cost === '') ? '(belum lengkap)' : ''} ${present(a.profile[12]) ? ' • Dana tersedia ' + rup(a.profile[12]) + (a.profile[12]>=total?' • Sisa dana ':' • Kekurangan dana ') + rup(Math.abs(+a.profile[12] - total)) : ''}</p>${table(
+    ['Kegiatan', 'Mulai', 'Selesai', 'Jadwal', 'Biaya', 'Status'],
     p.map((x) => [
       val(x.name),
-      val(x.start),
-      val(endDate(x)),
+      tanggal(x.start),
+      tanggal(endDate(x)),
       endDate(x)
         ? `<div class=gantt><i style="margin-left:${((Date.parse(x.start) - lo) * 100) / span}%;width:${(x.days * 86400000 * 100) / span}%"></i></div>`
         : '—',
@@ -642,11 +654,11 @@ function removeAction(i) {
 }
 function actionsPage() {
   let a = area();
-  return `<section><div class=row><h2>${a.actions.length} program</h2>${go(11, '+ Pilih solusi')}</div><p>Tinjau draf bersama mitra. Setelah mengedit, klik Perbarui jadwal & biaya untuk menyegarkan ringkasan. Isi tanggal mulai untuk menyusun jadwal dan sesuaikan biaya dengan penawaran setempat.</p></section>${a.actions.length ? timeline() : ''}${a.actions
+  return `<section><div class=row><h2>${a.actions.length} program</h2>${go(11, '+ Pilih solusi')}</div><p>Isi tanggal mulai dan lama kegiatan. Periksa bersama siapa yang bertugas, kapan hasilnya ditinjau, dan berapa biayanya.</p></section><div id="ringkasBiaya">${a.actions.length ? timeline() : ''}</div>${a.actions
     .map((p, i) => {
       let e = 'd.area.actions[' + i + ']',
         v = a.issues[p.id];
-      return `<section id="act${i}"><h2>${val(p.name)}</h2><p>${val(v.title)} • ${val(v.root)} • ${esc(v.confirmed)}</p><div class=fields>${Object.entries(
+      return `<section class="actionform" oninput="refreshCosts()" id="act${i}"><h2>${val(p.name)}</h2><p>${val(v.title)} • ${val(v.root)} • ${esc(v.confirmed)}</p><div class=fields>${Object.entries(
         fieldsPG,
       )
         .map(([k, t]) =>
@@ -670,22 +682,22 @@ function actionsPage() {
         )
         .join(
           '',
-        )}${selectBox('Status', e + '.status', p.status, states, 'show(3,false)')}<label>Indikator fokus<select onchange="${e}.m=+this.value;${e}.method=measures[+this.value][4];${e}.target='';show(3,false)">${measures.map((m, j) => `<option value=${j} ${j === p.m ? 'selected' : ''}>${m[1]}</option>`).join('')}</select></label></div><div class=row>${btn('Perbarui jadwal & biaya', 'show(3)', 'primary')}${btn('Hapus aksi', 'removeAction(' + i + ')', 'link')}</div></section>`;
+        )}${selectBox('Status', e + '.status', p.status, states, 'show(3,false)')}<label>Apa yang akan diukur?<select onchange="${e}.m=+this.value;${e}.method=measures[+this.value][4];${e}.target='';show(3,false)">${measures.map((m, j) => `<option value=${j} ${j === p.m ? 'selected' : ''}>${m[1]}</option>`).join('')}</select></label></div><div class=row>${btn('Kembali ke ringkasan biaya', 'show(3)', 'primary')}${btn('Hapus aksi', 'removeAction(' + i + ')', 'link')}</div></section>`;
     })
     .join('')}${go(4, 'Buka evaluasi')}`;
 }
 function compareArea() {
-  return `<section><h2>Indeks per dimensi</h2><p>Bandingkan hanya wilayah dengan periode, kriteria dan cakupan yang setara. Tanda * berarti data belum lengkap. Simulasi dipisahkan dengan label.</p>${table(
+  return `<section><h2>Nilai setiap bagian</h2><p>Gunakan waktu dan cara penilaian yang sama saat membandingkan wilayah. Tanda * berarti data belum lengkap.</p>${table(
     ['Wilayah', ...dims],
     list.map((x, i) => [
-      btn(esc(x.name) + (x.demo ? ' (Demo)' : ''), 'idx=' + i + ';show(0)', 'link'),
+      btn(esc(x.name) + (x.demo ? ' (Contoh)' : ''), 'idx=' + i + ';show(0)', 'link'),
       ...statsArea(x.area).map((v) => val(v.score) + (v.count < v.need ? '*' : '')),
     ]),
-  )}</section><section><h2>Cadangan dan pertukaran data</h2><p>File JSON menyertakan bukti dan foto. Bagikan hanya kepada anggota yang berwenang. Impor menambah salinan wilayah tanpa menimpa data lokal.</p><div class=row>${btn('Ekspor lokasi aktif', 'backup([d])', 'primary')}${btn('Ekspor semua', 'backup(list)')}</div><label>Impor JSON Plastic Guardian<input type=file accept=".json" onchange="restorePG(this)"></label></section>`;
+  )}</section><section><h2>Simpan atau pindahkan data</h2><p>Data hanya tersimpan di peramban yang Anda gunakan. Untuk pindah perangkat, unduh cadangan lalu buka di perangkat tujuan. Wilayah lama tetap ada. Cadangan berisi catatan dan foto, jadi bagikan hanya kepada tim yang bertugas.</p><div class=row>${btn('Unduh cadangan wilayah ini', 'backup([d])', 'primary')}${btn('Unduh semua wilayah', 'backup(list)')}</div><label class="pickfile">Pilih berkas cadangan<input type=file accept=".json" onchange="restorePG(this)"></label></section>`;
 }
 function backup(xs) {
   let el = document.createElement('a');
-  el.download = 'PG-Wilayah.json';
+  el.download = 'Cadangan-Plastic-Guardian-'+iso()+'.json';
   el.href = URL.createObjectURL(
     new Blob([JSON.stringify({ version: 4, locations: xs })], { type: 'application/json' }),
   );
@@ -763,6 +775,10 @@ async function restorePG(el) {
         (a.lead !== null && (!Number.isInteger(a.lead) || !a.issues[a.lead]))
       )
         throw Error();
+      if(x.observations?.some(v=>typeof v.day!=='string'||typeof v.clock!=='string'||![0,1].includes(v.stage)||v.correct<0||v.correct>20))throw Error();
+      if (x.weights.some(v=>!Number.isFinite(+v)||+v<0||+v>100)||x.q.some(v=>v!==null&&![0,1,2].includes(v)))throw Error();
+      if(Object.keys(x.plans).some(k=>!/^[0-5]$/.test(k)||!x.plans[k]))throw Error();
+      if(a.issues.some(v=>[v.u,v.s,v.g].some(n=>n!==''&&(!Number.isInteger(+n)||+n<1||+n>5))))throw Error();
       let name = x.name,
         j = 1;
       while (merged.some((y) => y.name.toLowerCase() === x.name.toLowerCase()))
@@ -775,65 +791,80 @@ async function restorePG(el) {
     idx = list.length;
     list = merged;
     show(0);
-    toast('Salinan ditambahkan');
+    toast('Salinan wilayah sudah tersimpan.');
   } catch {
-    toast('Impor gagal. Periksa format atau ruang browser.');
+    toast('Cadangan belum bisa dibuka. Pilih berkas dari situs ini dan periksa ruang penyimpanan.');
   } finally {
     el.value = '';
   }
 }
 function reportArea() {
   let a = area();
-  return `<section><small>PLASTIC GUARDIAN • ${d.demo ? 'SIMULASI' : 'WILAYAH DAMPINGAN'}</small><h2>${val(d.name)}</h2><p>${val(d.fac)} • ${val(d.day)}</p>${table(
+  return `${decisionSummary(a)}<section><h2>Profil wilayah</h2>${table(
     ['Profil', 'Data'],
     profile.map((t, i) => [t, val(a.profile[i])]),
-  )}</section><section><h2>Diagnosis awal</h2>${chartArea(a)}</section>${dims
+  )}</section><section><h2>Hasil pemeriksaan wilayah</h2>${chartArea(a)}</section>${dims
     .map(
       (t, i) =>
         `<section><h3>${t}</h3>${table(
-          ['Indikator', 'Kondisi', 'Bukti'],
+          ['Hal yang diperiksa', 'Kondisi', 'Bukti'],
           criteria
             .slice(i * 5, i * 5 + 5)
-            .map(([r], j) => [r, rubric[a.ratings[i * 5 + j] - 1] || '—', val(a.proof[i * 5 + j])]),
+            .map(([r], j) => [r, rubric[a.ratings[i * 5 + j] - 1] || 'Belum diisi', val(a.proof[i * 5 + j])]),
         )}</section>`,
     )
     .join(
       '',
-    )}<section><h2>Prioritas USG</h2>${a.issues.length ? rankTable() : 'Belum ada temuan'}<p>Keputusan • ${val(a.issues[a.lead]?.title)} • ${val(a.whyPick)}</p></section>${a.issues.map((v) => `<section><h3>${val(v.title)}</h3>Bukti • ${val(v.evidence)}<p>Alasan USG • ${val(v.reason)}</p>5 Whys • ${v.chain.filter(Boolean).map(val).join(' → ')}${fish(v)}Akar • ${val(v.root)} • ${val(v.confirmed)} • ${val(v.source)}</section>`).join('')}${a.actions.length ? timeline() : '<section>Belum ada aksi.</section>'}${a.actions
+    )}<section><h2>Urutan prioritas</h2>${a.issues.length ? rankTable() : 'Belum ada temuan'}<p>Keputusan • ${val(a.issues[a.lead]?.title)} • ${val(a.whyPick)}</p></section>${a.issues.map((v) => `<section><h3>${val(v.title)}</h3>Bukti • ${val(v.evidence)}<p>Alasan penilaian • ${val(v.reason)}</p>Urutan penyebab • ${v.chain.filter(Boolean).map(val).join(' → ')||'Belum dicatat'}${fish(v)}Penyebab utama • ${val(v.root)} • ${val(v.confirmed)} • ${val(v.source)}</section>`).join('')}${a.actions.length ? timeline() : '<section>Belum ada aksi.</section>'}${a.actions
     .map(
       (p) =>
         `<section><h2>${val(p.name)}</h2><p>${val(a.issues[p.id].title)} • ${measures[p.m][1]}</p>${table(
           ['Rencana', 'Rincian'],
-          Object.entries(fieldsPG).map(([k, t]) => [t, val(p[k])]),
+          Object.entries(fieldsPG).map(([k, t]) => [t, ['start','check'].includes(k)?tanggal(p[k]):val(p[k])]),
         )}</section>`,
     )
     .join(
       '',
-    )}${observations().length ? recordTable(true) : ''}<section>Catatan evaluasi • ${val(d.note)}</section>${extraReport()}${d.history.length ? archives() : ''}`;
+    )}${observations().length ? recordTable(true) : ''}<section><h2>Catatan evaluasi</h2>${tanggal(d.date)} • ${val(d.note)}</section>${extraReport()}${d.history.length ? '<section><h2>Riwayat evaluasi</h2>'+archives()+'</section>' : ''}`;
 }
-function guideArea() {
-  return (
-    '<section><h2>Panduan fasilitator</h2>' +
-    [
-      [9, 'Buat lokasi baru. Sepakati batas wilayah, periode dan sampel.'],
-      [1, 'Periksa delapan dimensi. Tulis sumber bukti, tandai kekosongan data.'],
-      [2, 'Konfirmasi temuan dengan warga dan petugas. Uji dugaan akar penyebab.'],
-      [10, 'Nilai USG bersama mitra, pilih prioritas dan jelaskan alasannya.'],
-      [11, 'Pilih alternatif sesuai sumber daya dan bukti.'],
-      [3, 'Sesuaikan draf biaya, target, risiko, penanggung jawab dan jadwal.'],
-      [
-        4,
-        'Isi target angka sesuai kesepakatan dan catat hasil aktual. Skor program berbeda dari indeks kesiapan.',
-      ],
-      [5, 'Cetak laporan, periksa penanda simulasi dan data yang belum lengkap.'],
-      [12, 'Ekspor cadangan sebelum membersihkan browser. Data tidak tersinkron otomatis.'],
-    ]
-      .map(([i, t]) => '<div class=item>' + jump(i, steps[i]) + '<p>' + t + '</p></div>')
-      .join('') +
-    '<p>Instrumen dan skala ini merupakan rancangan awal untuk diuji bersama mitra. Edukasi dan Uji harian dipakai bila sesuai dengan program.</p></section>'
-  );
+function tanggal(value){
+ if(!value)return '—';
+ const t=new Date(value+'T00:00:00');
+ return Number.isNaN(t.getTime())?val(value):t.toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'});
 }
-
+function refreshCosts(){
+ const slot=$('ringkasBiaya');
+ if(slot)slot.innerHTML=timeline();
+}
+function nextStep(a){
+ const unfilled=a.ratings.findIndex(v=>v===null), main=a.issues[a.lead],ready=a.actions.some(p=>p.who&&p.start&&p.target);
+ const [label,help,action]=unfilled!==-1?['Lanjutkan pemeriksaan','Masih ada '+a.ratings.filter(v=>v===null).length+' pertanyaan yang belum dijawab.','dim='+Math.floor(unfilled/5)+';show(1)']:
+ !a.issues.length?['Tinjau temuan','Bahas hasil pemeriksaan dengan warga dan petugas.','show(2)']:
+ !main?['Pilih prioritas','Beri nilai pada setiap masalah lalu pilih yang paling perlu ditangani.','show(10)']:
+ !main.root||main.confirmed!=='Disepakati'?['Periksa penyebab','Cocokkan dugaan penyebab utama dengan bukti dan keterangan petugas.','openIssue('+a.lead+')']:
+ !a.actions.some(p=>p.id===a.lead)?['Pilih kegiatan','Cari kegiatan yang sesuai dengan penyebab utama.','show(11)']:
+ !ready?['Lengkapi rencana','Tentukan penanggung jawab, tanggal mulai, dan target.','show(3)']:
+ ['Catat hasil','Bandingkan hasil kegiatan dengan target yang disepakati.','show(4)'];
+ return `<div class="startcard"><div><b>Langkah berikutnya</b><br>${help}</div>${btn(label,action,'primary')}</div>`;
+}
+function decisionSummary(a){
+ const main=a.issues[a.lead],p=a.actions.filter(t=>t.id===a.lead);
+ return `<section class="decision"><small>PLASTIC GUARDIAN • ${d.demo?'DATA CONTOH':'LAPORAN WILAYAH'}</small><h2>${esc(d.name)}</h2><p>Pendamping • ${val(d.fac)} &nbsp; Tanggal • ${tanggal(d.day)}</p><h3>Ringkasan keputusan</h3><p><b>Masalah utama</b><br>${main?val(main.title):'Tim belum memilih prioritas.'}</p>${main?`<p><b>Penyebab</b><br>${val(main.root)} • ${val(main.confirmed)}</p><p><b>Alasan dipilih</b><br>${val(a.whyPick)}</p>`:''}<p><b>Rencana untuk masalah utama</b></p>${p.length?p.map(t=>`<div class=item><b>${val(t.name)}</b> • ${val(t.status)}<br>${val(t.action)}<br>Penanggung jawab • ${val(t.who)}<br>Mulai • ${tanggal(t.start)} &nbsp; Target • ${val(t.target)}</div>`).join(''):'Belum ada kegiatan untuk masalah utama.'}<p>${a.ratings.filter(x=>x>=1&&x<=5).length} dari 40 pertanyaan sudah diberi nilai. Tanda — berarti belum ada data.</p></section>`
+}
+function guideArea(){
+ const listGuide=[
+ [9,'Kenali wilayah','Pilih Tambah wilayah. Tulis nama, pendamping, tanggal dan gambaran pengelolaan sampah. Desa A berisi data latihan.'],
+ [1,'Periksa kondisi','Bahas delapan bagian dengan warga dan petugas. Catat jumlah yang diperiksa, waktu dan sumber informasi. Jangan menebak jika data belum ada.'],
+ [2,'Telusuri masalah','Pilih temuan dari daftar atau tambahkan sendiri. Contohnya, warga sudah memilah tetapi sampah bercampur lagi saat diangkut. Tanyakan penyebabnya dan cek langsung ke petugas.'],
+ [10,'Pilih masalah utama','Nilai setiap masalah dari 1 sampai 5 menurut seberapa mendesak, besar dampak, dan kemungkinan memburuk. Pilih satu masalah dan catat kesepakatan tim.'],
+ [11,'Pilih kegiatan','Cari kegiatan sesuai anggaran, waktu dan jumlah petugas. Jika penyebabnya jadwal angkut yang sama, coba atur hari pengangkutan terpisah.'],
+ [3,'Bagi tugas','Tetapkan siapa yang mengerjakan, kapan mulai, biaya dan tanda keberhasilannya. Ganti angka contoh dengan kesepakatan tim.'],
+ [4,'Periksa hasil','Isi angka sebelum dan sesudah kegiatan. Samakan target dengan rencana. Simpan ke riwayat sebelum mengisi hasil minggu berikutnya.'],
+ [5,'Bagikan laporan','Baca ringkasan keputusan dan periksa kembali bukti. Pilih Cetak atau simpan PDF untuk membagikan laporan.'],
+ [12,'Cadangkan data','Unduh salinan sebelum berganti perangkat atau membersihkan riwayat. Data tidak berpindah sendiri. Gunakan menu Data wilayah untuk membukanya kembali.']
+ ];
+ return '<section><h2>Dari kunjungan pertama sampai evaluasi</h2><p>Gunakan langkah ini saat mendampingi satu wilayah. Pilih tautan pada setiap langkah untuk membuka halamannya.</p>'+listGuide.map(([i,t,b],j)=>'<div class=item><h3>'+(j+1)+'. '+t+'</h3><p>'+b+'</p>'+jump(i,steps[i]+' →')+'</div>').join('')+'</section><section><h2>Alat bantu tambahan</h2><p>Jika kegiatan menyangkut cara warga memilah, coba latihan bergambar dan amati 20 benda sebelum serta sesudah kegiatan.</p>'+jump(8,'Belajar memilah')+jump(7,'Pengamatan harian')+'<details class=boxed><summary>Bagaimana membaca nilai?</summary><p>Nilai kesiapan wilayah menggambarkan kondisi awal. Untuk setiap bagian, kurangi rata-rata nilai jawaban dengan 1 lalu kalikan 25. Nilai 1 menjadi 0 dan nilai 5 menjadi 100. Nilai rendah menunjukkan hal yang perlu diperiksa.</p><p>Nilai prioritas membantu memilih masalah yang perlu didahulukan. Skor program menunjukkan seberapa dekat hasil kegiatan dengan target. Ketiganya menjawab pertanyaan berbeda.</p></details></section>';
+}
 function recheckLead(i) {
   let a = area();
   if (a.lead === i && !sumUSG(a.issues[i])) {

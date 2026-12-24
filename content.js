@@ -49,7 +49,7 @@ const demo = {
 };
 const steps = [
     'Ringkasan',
-    'Asesmen',
+    'Cek kondisi',
     'Peta masalah',
     'Rencana aksi',
     'Evaluasi',
@@ -68,7 +68,7 @@ topics.push([
 
 // Urutan indikator: indeks aspek, nama, satuan, target, panduan ukur, saran, batas atas (1).
 // Dua indikator pertama memiliki rumus khusus di evaluation.js.
-const aspects = ['Lingkungan', 'Sosial', 'Fasilitas', 'Operasional', 'Teknologi', 'Ekonomi'],
+const aspects = ['Lingkungan', 'Sosial', 'Fasilitas', 'Pelaksanaan', 'Teknologi', 'Keuangan'],
   weights = [30, 25, 15, 15, 10, 5];
 const measures = [
   [
@@ -97,7 +97,7 @@ const measures = [
   ],
   [
     0,
-    'Kontaminasi',
+    'Sampah yang salah wadah',
     '%',
     10,
     'Berat material salah jenis dibagi berat sampah terpilah × 100.',
@@ -186,7 +186,7 @@ const measures = [
   ],
   [
     4,
-    'Kemudahan website',
+    'Kemudahan menggunakan situs',
     '1–5',
     4,
     'Rata-rata jawaban pengguna dari 1 (sangat sulit) hingga 5 (sangat mudah).',
@@ -197,17 +197,17 @@ const measures = [
     'Waktu menyusun rencana',
     'menit',
     15,
-    'Rata-rata waktu dari mulai asesmen sampai rencana selesai.',
+    'Rata-rata waktu dari awal pemeriksaan sampai rencana selesai.',
     'Siapkan data lokasi sebelum sesi penyusunan rencana.',
     1,
   ],
   [
     4,
-    'Kemandirian pengguna',
+    'Pengguna yang selesai tanpa bantuan',
     '%',
     80,
     'Pengguna yang selesai tanpa bantuan dibagi semua pengguna uji × 100.',
-    'Latih fasilitator menggunakan contoh Desa A lalu ulangi tanpa bantuan.',
+    'Latih pendamping menggunakan contoh Desa A lalu ulangi tanpa bantuan.',
   ],
   [
     5,
@@ -220,7 +220,7 @@ const measures = [
   ],
   [
     5,
-    'Pendapatan material',
+    'Pendapatan dari penjualan sampah',
     'Rp',
     150000,
     'Penerimaan dari penjualan material selama satu minggu.',

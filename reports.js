@@ -3,7 +3,7 @@ function extraReport() {
   return (
     summary(d) +
     '<section><h2>Perbandingan sebelum dan sesudah</h2>' +
-    rows(d) +
+    (rows(d)||'<p>Belum ada hasil pengukuran.</p>') +
     '</section><section><h2>Tindak lanjut</h2>' +
     tips(d) +
     '</section>' +
@@ -30,7 +30,7 @@ function reports() {
   return (
     '<div class="row title">' +
     btn('Unduh teks', 'download()') +
-    btn('Cetak / Simpan PDF', 'printReport()', 'primary', 5) +
+    btn('Cetak atau simpan PDF', 'printReport()', 'primary', 5) +
     '</div><div id=preview>' +
     reportArea() +
     '</div>'
@@ -38,5 +38,6 @@ function reports() {
 }
 function printReport() {
   $('paper').innerHTML = reportArea();
+  $('paper').querySelectorAll('details').forEach(t=>t.open=true);
   window.print();
 }

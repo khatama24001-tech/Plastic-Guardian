@@ -26,7 +26,7 @@ function assess() {
     '<section><div class=row><b>' +
     count +
     ' dari 5 aspek diperiksa</b>' +
-    btn('Detail lokasi', 'locationForm(true)', 'link') +
+    btn('Data wilayah', 'locationForm(true)', 'link') +
     '</div><progress value="' +
     count +
     '" max=5></progress>' +
@@ -151,7 +151,7 @@ function tasks() {
           '<div class=fields>' +
           field('Penanggung jawab', 'who', base) +
           field('Mulai pelaksanaan', 'when', base) +
-          field('Jadwal pemeriksaan', 'check', base) +
+          field('Tanggal pemeriksaan', 'check', base) +
           '<label>Status kegiatan<select onchange="' +
           base +
           '.state=+this.value;show(3,false)">' +
@@ -168,7 +168,7 @@ function tasks() {
       })
       .join('') +
     '<div class=row>' +
-    go(complete(d) ? 2 : 1, complete(d) ? 'Pilih masalah lain' : 'Lengkapi asesmen', '') +
+    go(complete(d) ? 2 : 1, complete(d) ? 'Pilih masalah lain' : 'Lengkapi pemeriksaan', '') +
     go(4, 'Lanjut ke evaluasi') +
     '</div>'
   );

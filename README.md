@@ -1,19 +1,21 @@
-# Plastic Guardian • Peta Aksi Wilayah 4.0
+# Plastic Guardian • Peta Aksi Wilayah
 
-Aplikasi statis tanpa akun, untuk tim pendamping wilayah. Buka index.html setelah mengekstrak folder atau gunakan proyek Vercel yang sama. Tidak perlu memasang paket.
+## Memasang di GitHub
 
-## Pembaruan
-Paket Update berisi enam file website dan README ini. Ekstrak, unggah seluruh isi ke direktori utama repository Plastic-Guardian dan pertahankan berkas lain, terutama folder assets dan logo.svg. Pastikan wilayah.js sejajar dengan index.html. Versi lengkap dapat dipakai sebagai cadangan. File HTML pratinjau hanya untuk uji mandiri.
+1. Ekstrak ZIP. Buka folder sampai terlihat index.html.
+2. Di halaman utama repository Plastic-Guardian, pilih Add file lalu Upload files.
+3. Seret seluruh isi hasil ekstrak, termasuk folder assets. Pastikan index.html berada sejajar dengan folder assets. Pertahankan nama file dan huruf kecilnya.
+4. Pilih Commit changes. Gunakan cabang utama yang terhubung ke Vercel. Setelah status Ready, buka alamat situs yang biasa digunakan.
+5. Pastikan gambar pada Ringkasan dan Belajar memilah muncul. Periksa menu Cek kondisi dan Pilih prioritas.
 
-## Demonstrasi
-1. Pilih Desa A, amati radar dan lihat bukti angkutan di Peta masalah. Semua nilai Desa A hanya contoh.
-2. Buka Prioritas USG. Bandingkan masalah angkutan dengan label dan periksa alasan pemberian skor.
-3. Pilih Solusi, gunakan penyaring biaya dan tenaga. Klik Buat rencana atau buat rencana mandiri.
-4. Tinjau biaya, waktu dan indikator di Rencana aksi. Sesuaikan target angka di Evaluasi. Klik Laporan untuk mencetak atau menyimpan PDF.
-5. Untuk wilayah sebenarnya, pilih Lokasi baru, isi profil dan sepakati ukuran sampel bersama mitra. Isi bukti per indikator. Bila bukti belum ada pilih Belum diketahui. Gunakan Temuan lain untuk masalah di luar daftar. Pada ponsel gunakan pilihan menu utama.
+## Memulai
 
-## Penilaian
-Asesmen berisi delapan dimensi dengan lima indikator per dimensi. Setiap dimensi memberi bobot sama pada indikator yang dinilai. Indeks kesiapan bernilai 0 hingga 100. Bandingkan cakupan dan sampel sebelum menafsirkan selisih. Ambang 1–3 menandai temuan untuk dibahas, bukan keputusan otomatis. USG menjumlah tiga nilai 1–5. Tim memilih prioritas, termasuk jika terjadi skor sama. Periksa kembali keputusan setelah mengubah skor. Semua ambang, biaya, durasi dan target merupakan rancangan awal untuk dikalibrasi bersama Plastic Guardian. Evaluasi program tetap terpisah dengan 20 indikator hasil. Uji harian dan kuis bersifat opsional.
+Buka index.html setelah mengekstrak semua file untuk mencoba di komputer. Pilih Desa A untuk latihan. Pilih Tambah wilayah untuk data nyata. Panduan lengkap tersedia di menu Panduan.
 
-## Penyimpanan
-Gunakan perangkat, profil browser dan domain yang sama. Lima aspek lama dan tugas lama ada di arsip Ringkasan. Data lama tidak dikonversi menjadi 40 skor. Cadangkan laporan lama sebelum memperbarui dan jangan menghapus penyimpanan browser. Pratinjau offline tidak otomatis berbagi data dengan domain publik. Buka Data wilayah untuk ekspor atau impor JSON dari versi ini. Impor menambah salinan dengan nama unik. Gunakan hanya cadangan dari tim yang dipercaya. Jangan unggah data lapangan atau foto peserta ke repository publik. Jika ruang browser terbatas, ekspor JSON dan simpan PDF. Tidak ada sinkronisasi server.
+## Menjaga data
+
+Tanpa akun dan tanpa server penyimpanan data. Data tersimpan di peramban dan alamat situs tempat Anda mengisinya. Sebelum pembaruan, buka Data wilayah lalu unduh cadangan bila menu ini tersedia. Simpan laporan lama jika masih memakai versi sebelumnya. Jangan menghapus data penjelajahan. Jangan unggah cadangan, foto lapangan, atau berkas peserta ke GitHub. Data contoh hanya untuk latihan.
+
+## Berkas
+
+Halaman utama ada di index.html. Folder assets berisi gambar dan huruf. Logo situs ada di logo.svg. File style.css mengatur tampilan. Berkas JavaScript menyimpan tampilan dan cara kerja aplikasi. vercel.json mengatur penerbitan situs. Tidak perlu memasang aplikasi tambahan untuk menjalankannya.

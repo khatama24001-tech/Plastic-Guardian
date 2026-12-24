@@ -56,9 +56,10 @@ function save() {
     } catch {
       ok = false;
     }
+  $('peringatan').hidden = ok;
   $('storage').innerHTML = ok
-    ? icon(10) + ' Tersimpan di browser ini'
-    : 'Penyimpanan gagal. Ekspor JSON.';
+    ? icon(10) + ' Tersimpan di perangkat ini'
+    : 'Data belum tersimpan. Unduh cadangan di menu Data wilayah.';
 }
 function toast(t) {
   $('notice').textContent = t;
@@ -68,17 +69,17 @@ function toast(t) {
 function locationForm(edit = false) {
   $('modal').innerHTML =
     '<form id="form"><h2>' +
-    (edit ? 'Detail lokasi' : 'Tambah lokasi') +
-    '</h2><label>Nama lokasi<input id="loc" maxlength="70" required placeholder="Misalnya, Desa Sukamaju" value="' +
+    (edit ? 'Data wilayah' : 'Tambah wilayah') +
+    '</h2><label>Nama wilayah<input id="loc" maxlength="70" required placeholder="Misalnya, Desa Sukamaju" value="' +
     (edit ? esc(d.name) : '') +
-    '"></label><label>Fasilitator<input id="fac" maxlength="70" value="' +
+    '"></label><label>Pendamping<input id="fac" maxlength="70" value="' +
     (edit ? esc(d.fac) : '') +
     '"></label><label>Tanggal pengamatan<input id="day" type="date" value="' +
     (edit ? esc(d.day) : '') +
     '"></label><div class=row>' +
     btn('Batal', '$(&quot;modal&quot;).close()') +
     '<button class=primary>' +
-    (edit ? 'Simpan' : 'Mulai asesmen') +
+    (edit ? 'Simpan' : 'Lanjut ke profil') +
     '</button></div></form>';
   $('form').onsubmit = (e) => {
     e.preventDefault();
@@ -87,7 +88,7 @@ function locationForm(edit = false) {
       !name ||
       list.some((x, i) => (!edit || i !== idx) && x.name.toLowerCase() === name.toLowerCase())
     ) {
-      $('loc').setCustomValidity('Masukkan nama lokasi yang unik.');
+      $('loc').setCustomValidity('Masukkan nama wilayah yang belum dipakai.');
       $('loc').reportValidity();
       return;
     }
@@ -100,8 +101,8 @@ function locationForm(edit = false) {
   $('loc').oninput = () => $('loc').setCustomValidity('');
   $('modal').showModal();
 }
-steps.push('Uji harian', 'Belajar memilah');
-steps.push('Profil wilayah', 'Prioritas USG', 'Solusi', 'Data wilayah');
+steps.push('Pengamatan harian', 'Belajar memilah');
+steps.push('Profil wilayah', 'Pilih prioritas', 'Solusi', 'Data wilayah');
 const menuOrder = [0, 9, 1, 2, 10, 11, 3, 4, 5, 12, 7, 8, 6];
 list.forEach(setup);
 function show(i, top = true) {
@@ -115,6 +116,7 @@ function show(i, top = true) {
     dim = 0;
     sel = d.area.lead ?? 0;
     limit = ['', '', '', ''];
+    answers = [];
     group = -1;
   }
   if (i === 11 && d.area.lead !== null && top) sel = d.area.lead;
@@ -129,7 +131,7 @@ function show(i, top = true) {
       (j) =>
         ([9, 11, 12, 7].includes(j)
           ? '<div class=navpart>' +
-            { 9: 'DIAGNOSIS', 11: 'INTERVENSI', 12: 'PENGELOLAAN', 7: 'PENDUKUNG' }[j] +
+            { 9: 'KENALI MASALAH', 11: 'SUSUN LANGKAH', 12: 'KELOLA DATA', 7: 'ALAT BANTU' }[j] +
             '</div>'
           : '') +
         btn(
@@ -143,7 +145,7 @@ function show(i, top = true) {
   $('crumb').textContent = steps[n];
   $('controls').innerHTML =
     icon(8) +
-    '<select aria-label="Pilih lokasi" onchange="idx=+this.value;show(0)">' +
+    '<select aria-label="Pilih wilayah" onchange="idx=+this.value;show(0)">' +
     list
       .map(
         (x, j) =>
@@ -152,33 +154,33 @@ function show(i, top = true) {
           (idx === j ? ' selected' : '') +
           '>' +
           esc(x.name) +
-          (x.demo ? ' • Demo' : '') +
+          (x.demo ? ' • Contoh' : '') +
           '</option>',
       )
       .join('') +
     '</select>' +
-    btn('Lokasi baru', 'locationForm()', 'primary', 7);
+    btn('Tambah wilayah', 'locationForm()', 'primary', 7);
   $('page').innerHTML =
     (n
       ? '<div class=title><h1>' +
         [
           '',
-          'Asesmen lokasi',
+          'Periksa kondisi wilayah',
           'Peta masalah',
           'Rencana aksi',
           'Evaluasi pemilahan',
-          'Laporan lokasi',
+          'Laporan wilayah',
           'Panduan penggunaan',
-          'Uji harian',
+          'Pengamatan harian',
           'Belajar memilah',
           'Profil wilayah',
-          'Prioritas USG',
-          'Alternatif solusi',
-          'Bandingkan & pindahkan data',
+          'Pilih prioritas',
+          'Pilih solusi',
+          'Bandingkan wilayah dan simpan data',
         ][n] +
         '</h1><p style="overflow-wrap:anywhere">' +
         esc(d.name) +
-        (d.demo ? ' • Simulasi' : '') +
+        (d.demo ? ' • Data contoh' : '') +
         '</p></div>'
       : '') +
     [

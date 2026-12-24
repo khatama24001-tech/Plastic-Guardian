@@ -9,7 +9,7 @@ const kategori = [
   {
     judul: 'Daur ulang',
     foto: 'daur-ulang',
-    contoh: 'Botol PET, kaleng, dan kardus bersih.',
+    contoh: 'Botol plastik, kaleng, dan kardus bersih.',
     tips: 'Kosongkan wadah, jaga agar kering, dan cek jenis material yang diterima pengepul.',
   },
   {
@@ -34,7 +34,7 @@ function gallery() {
 const questions = [
   ['Kulit pisang tanpa stiker', 0, 'Kulit buah dapat diolah bersama bahan organik.'],
   [
-    'Botol PET kosong yang diterima bank sampah',
+    'Botol plastik kosong yang diterima bank sampah',
     1,
     'Botol bersih dapat disalurkan untuk didaur ulang.',
   ],
@@ -102,7 +102,7 @@ function education() {
     gallery() +
     '<section id="practice" aria-live="polite">' +
     quiz() +
-    '</section><div class=hint>Contoh untuk belajar. Sepakati kategori bersama petugas setempat sebelum mengukur hasil. Ilustrasi bukan dokumentasi lapangan.</div>'
+    '</section><div class=hint>Contoh ini untuk latihan. Tanyakan kepada petugas setempat jenis sampah apa saja yang mereka terima.</div>'
   );
 }
 function observations() {
@@ -125,13 +125,13 @@ function stats() {
 function addObservation(k = -1) {
   const x = observations()[k] || {};
   $('modal').innerHTML =
-    `<form id="sample"><h2>${k < 0 ? 'Tambah' : 'Edit'} pengamatan</h2><p class=muted>Gunakan 20 benda nyata pada setiap uji.</p>
+    `<form id="sample"><h2>${k < 0 ? 'Tambah' : 'Ubah'} pengamatan</h2><p class=muted>Gunakan 20 benda nyata pada setiap uji.</p>
  <label>Tanggal<input required type=date name=day value="${esc(x.day || iso())}"></label>
  <label>Jam<input required type=time name=clock value="${esc(x.clock)}"></label>
  <label>Titik pengamatan<input required name=point maxlength=80 placeholder="Misalnya, kantin utara" value="${esc(x.point ?? observations().at(-1)?.point)}"></label>
- <label>Fase<select name=stage><option value=0>Sebelum tindakan</option><option value=1 ${x.stage === 1 ? 'selected' : ''}>Sesudah tindakan</option></select></label>
- <div class=fields><label>Benar dari 20<input required name=correct type=number min=0 max=20 step=1 value="${esc(x.correct)}"></label><label>Menit pilah ulang<input name=minutes type=number min=0 max=1440 step=any value="${esc(x.minutes)}"></label></div>
- <label>Catatan atau kode foto<input name=note maxlength=250 value="${esc(x.note)}"></label><div class=row>${btn('Batal', '$(&quot;modal&quot;).close()')}<button class=primary>Simpan uji</button></div></form>`;
+ <label>Tahap<select name=stage><option value=0>Sebelum tindakan</option><option value=1 ${x.stage === 1 ? 'selected' : ''}>Sesudah tindakan</option></select></label>
+ <div class=fields><label>Jumlah yang dipilah dengan benar (dari 20)<input required name=correct type=number min=0 max=20 step=1 value="${esc(x.correct)}"></label><label>Waktu memilah ulang (menit, jika diukur)<input name=minutes type=number min=0 max=1440 step=any value="${esc(x.minutes)}"></label></div>
+ <label>Catatan atau kode foto<input name=note maxlength=250 value="${esc(x.note)}"></label><div class=row>${btn('Batal', '$(&quot;modal&quot;).close()')}<button class=primary>Simpan pengamatan</button></div></form>`;
   $('sample').onsubmit = (e) => {
     e.preventDefault();
     let r = Object.fromEntries(new FormData(e.target));
@@ -149,7 +149,7 @@ function addObservation(k = -1) {
     d.observations.sort((a, b) => (a.day + a.clock).localeCompare(b.day + b.clock));
     $('modal').close();
     show(7);
-    if (!ok) toast('Penyimpanan lokal penuh. Unduh CSV sebelum keluar.');
+    if (!ok) toast('Ruang penyimpanan penuh. Unduh tabel sebelum keluar.');
   };
   $('modal').showModal();
 }
@@ -162,13 +162,13 @@ function removeObservation(i) {
 function recordTable(print = false) {
   let rows = observations();
   if (!rows.length)
-    return '<p class=empty>Belum ada uji harian. Catat kondisi awal sebelum memasang label.</p>';
+    return '<p class=empty>Belum ada pengamatan harian. Catat kondisi awal sebelum kegiatan dimulai.</p>';
   let [a, b] = stats();
   let deltaText = (v, w, unit) =>
     v === null || w === null ? 'Belum lengkap' : fmt(v - w) + ' ' + unit;
   return `<div class="grid pair dailyStats">${[a, b].map((t, i) => `<div><b>${i ? 'Sesudah' : 'Sebelum'}</b><h2>${t.count ? fmt(t.accuracy) + '%' : '—'}</h2><small>${t.sum} dari ${t.count * 20} tepat • ${t.nt ? fmt(t.time) + ' menit rata-rata (' + t.nt + ' uji)' : 'Waktu belum diukur'}</small></div>`).join('')}</div>
- <div class=hint>Perubahan ketepatan • ${deltaText(b.accuracy, a.accuracy, 'poin persentase')}<br>Waktu dihemat per 20 benda • ${deltaText(a.time, b.time, 'menit')}${new Set(rows.map((x) => x.point.toLowerCase())).size > 1 ? '<br>Rekap mencakup beberapa titik. Periksa apakah kondisinya sebanding.' : ''}</div>
- <div class="scrollTable"><table><thead><tr><th>Tanggal dan titik</th><th>Fase</th><th>Tepat</th><th>Menit</th><th>Catatan</th>${print ? '' : '<th>Aksi</th>'}</tr></thead><tbody>${rows.map((r, i) => `<tr><td>${esc(r.day)} · ${esc(r.clock)}<br>${esc(r.point)}</td><td>${r.stage ? 'Sesudah' : 'Sebelum'}</td><td>${r.correct}/20 · ${r.correct * 5}%</td><td>${fmt(r.minutes)}</td><td>${esc(r.note) || '—'}</td>${print ? '' : '<td>' + btn('Edit', 'addObservation(' + i + ')', 'link') + ' ' + btn('Hapus', 'removeObservation(' + i + ')', 'link') + '</td>'}</tr>`).join('')}</tbody></table></div>`;
+ <div class=hint>Perubahan ketepatan • ${deltaText(b.accuracy, a.accuracy, 'poin persentase')}<br>Penghematan waktu untuk 20 benda • ${deltaText(a.time, b.time, 'menit')}${new Set(rows.map((x) => x.point.toLowerCase())).size > 1 ? '<br>Rekap mencakup beberapa titik. Periksa apakah kondisinya sebanding.' : ''}</div>
+ <div class="scrollTable"><table><thead><tr><th>Tanggal dan titik</th><th>Tahap</th><th>Tepat</th><th>Menit</th><th>Catatan</th>${print ? '' : '<th>Aksi</th>'}</tr></thead><tbody>${rows.map((r, i) => `<tr><td>${tanggal(r.day)} · ${esc(r.clock)}<br>${esc(r.point)}</td><td>${r.stage ? 'Sesudah' : 'Sebelum'}</td><td>${r.correct}/20 · ${r.correct * 5}%</td><td>${fmt(r.minutes)}</td><td>${esc(r.note) || '—'}</td>${print ? '' : '<td>' + btn('Ubah', 'addObservation(' + i + ')', 'link') + ' ' + btn('Hapus', 'removeObservation(' + i + ')', 'link') + '</td>'}</tr>`).join('')}</tbody></table></div>`;
 }
 function exportObservations() {
   let lines = [
@@ -178,7 +178,7 @@ function exportObservations() {
       'Tanggal',
       'Jam',
       'Titik',
-      'Fase',
+      'Tahap',
       'Benar',
       'Salah',
       'Ketepatan (%)',
@@ -222,9 +222,9 @@ function exportObservations() {
 function daily() {
   return (
     '<section><div class=row><h2>Hasil uji 20 benda</h2><div class=choices>' +
-    (observations().length ? btn('Unduh CSV', 'exportObservations()') : '') +
+    (observations().length ? btn('Unduh tabel', 'exportObservations()') : '') +
     btn('Tambah pengamatan', 'addObservation()', 'primary', 7) +
-    '</div><p>Amati 20 benda berurutan di titik dan jam yang sebanding. Catat waktu petugas memilah ulang bila tersedia. Hasil ini masuk ke laporan, terpisah dari skor 20 indikator.</p>' +
+    '</div></div><p>Amati 20 benda berturut-turut. Ulangi di tempat dan jam yang sama setelah kegiatan. Hasilnya muncul di laporan dan tidak mengubah nilai evaluasi secara otomatis.</p>' +
     recordTable() +
     '</section>' +
     go(5, 'Lihat laporan')

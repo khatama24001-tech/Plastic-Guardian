@@ -27,7 +27,7 @@ function initEval(x) {
         before: 11,
         after: metrics[0][1],
         weights: [...weights],
-        note: 'Simulasi mingguan Desa A',
+        note: 'Contoh mingguan Desa A',
         photos: ['', ''],
       };
     });
@@ -214,7 +214,7 @@ function card(i) {
     '</span></div><p class=muted>' +
     help +
     '</p><div class=triple>' +
-    ['Sebelum', 'Sesudah', low ? 'Batas atas' : 'Target min.']
+    ['Sebelum', 'Sesudah', low ? 'Batas maksimum' : 'Target minimum']
       .map((l, j) => {
         let [min, max] = limits(i, j);
         return (
@@ -244,7 +244,7 @@ function card(i) {
     metricInfo(i, v) +
     '</small>' +
     (i === 12 && area().actions.length
-      ? '<br>' + btn('Isi sesudah dari status tugas', 'syncTasks()', 'link')
+      ? '<br>' + btn('Hitung dari kegiatan yang selesai', 'syncTasks()', 'link')
       : '') +
     '</article>'
   );
@@ -280,6 +280,7 @@ function syncTasks() {
   show(4, false);
 }
 function tips(x) {
+  if (!calc(x).filled) return "<p>Isi kondisi awal, hasil dan target untuk melihat saran perbaikan.</p>";
   let rows = calc(x)
     .all.map((v, i) => [i, v])
     .filter(([i, v]) => v.full && v.post < 100)
@@ -297,7 +298,7 @@ function tips(x) {
             '</div></div>',
         )
         .join('')
-    : '<p>Tidak ada indikator lengkap yang berada di bawah target.</p>';
+    : '<p>Semua hasil yang sudah diisi lengkap mencapai target.</p>';
 }
 function weightForm() {
   return (
@@ -314,7 +315,7 @@ function weightForm() {
           '></label>',
       )
       .join('') +
-    '</div><button class=primary>Terapkan bobot</button></form><p class=muted>Skor indikator = hasil ÷ target × 100. Untuk batas atas, gunakan batas ÷ hasil × 100. Jika hasil sudah memenuhi target, skornya 100. Skor dibatasi 0–100. Penurunan residu = (berat awal − berat akhir) ÷ berat awal × 100. Nilai awal penurunan adalah 0%.</p><p class=muted>Skor aspek adalah rata-rata indikator lengkap. Skor program memakai rata-rata berbobot dari aspek yang tersedia. Data kosong tidak dianggap nol. Hijau berarti target tercapai, kuning mulai 80% hingga di bawah 100%, merah di bawah 80%. Bandingkan periode dengan indikator dan target yang sama.</p></details>'
+    '</div><button class=primary>Terapkan bobot</button></form><p class=muted>Jika hasil mencapai target, nilainya 100. Contoh, bila targetnya 80% dan hasilnya 60%, nilainya 75. Untuk biaya atau waktu yang dibatasi, semakin rendah hasilnya semakin baik. Pengurangan residu membandingkan berat sampah tersisa dengan berat awal.</p><p class=muted>Setiap bagian memakai rata-rata hasil yang lengkap. Bobot menentukan seberapa besar pengaruh bagian itu pada nilai keseluruhan. Data kosong tidak dihitung sebagai nol. Hijau berarti target tercapai, kuning mulai 80% hingga di bawah 100%, merah di bawah 80%. Bandingkan periode dengan indikator dan target yang sama.</p></details>'
   );
 }
 function applyWeights(e) {
@@ -377,7 +378,7 @@ function trend() {
           )
           .join('') +
         '</div></div>'
-      : '<p>Arsipkan pengamatan bertanggal untuk menampilkan tren.</p>')
+      : '<p>Simpan hasil ke riwayat untuk melihat perubahan setiap minggu.</p>')
   );
 }
 function photoBlock(x, edit = false) {
@@ -390,11 +391,11 @@ function photoBlock(x, edit = false) {
           s +
           '</b>' +
           (edit
-            ? '<input type=file aria-label="Foto ' +
+            ? '<label class=pickfile>Pilih foto<input type=file aria-label="Foto ' +
               s +
               '" accept="image/jpeg,image/png,image/webp" onchange="photo(this,' +
               i +
-              ')">'
+              ')"></label>'
             : '') +
           (x.photos?.[i]
             ? '<img style="width:100%;max-height:245px;object-fit:contain" alt="Foto ' +
@@ -432,7 +433,7 @@ async function photo(el, i) {
       return;
     }
     if (x === d && n === 4) $('pics').innerHTML = photoBlock(d, true);
-    toast('Foto disimpan di browser ini.');
+    toast('Foto sudah disimpan.');
   } catch {
     toast('Pilih JPG, PNG atau WebP maksimal 15 MB.');
   } finally {
@@ -472,14 +473,14 @@ function archiveEval() {
     }),
   );
   if (JSON.stringify(d.history[0]) === JSON.stringify(item))
-    return toast('Hasil ini sudah diarsipkan.');
+    return toast('Hasil ini sudah ada di riwayat.');
   d.history.unshift(item);
   if (!trySave()) {
     d.history.shift();
     return;
   }
   show(4, false);
-  toast('Evaluasi diarsipkan. Ubah tanggal untuk minggu berikutnya.');
+  toast('Hasil tersimpan di riwayat.');
 }
 function rows(x) {
   return measures
@@ -529,14 +530,14 @@ function archives() {
 function filters() {
   return (
     '<div class=filters>' +
-    ['Fokus lokasi', ...aspects, 'Semua']
+    ['Sesuai rencana', ...aspects, 'Semua']
       .map((t, i) => btn(t, 'filterGroup(' + (i - 1) + ')', group === i - 1 ? 'active' : ''))
       .join('') +
     '</div><p class=muted>' +
     (group === -1
       ? area().actions.length
-        ? 'Indikator pilihan di Rencana aksi. Sesuaikan target angka secara manual.'
-        : 'Contoh awal. Pilih indikator saat menyusun rencana aksi.'
+        ? 'Bagian ini mengikuti pilihan di Rencana aksi. Isi target angka sesuai kesepakatan tim.'
+        : 'Ini contoh yang bisa diukur. Pilih ukuran keberhasilan saat menyusun rencana aksi.'
       : 'Isi indikator yang relevan. Kosongkan data yang belum diukur.') +
     '</p>' +
     (group === -1
@@ -553,24 +554,24 @@ function filterGroup(i) {
 }
 function evaluation() {
   return (
-    '<div id=summary>' +
+    '<div class=hint><b>Apakah kegiatan sudah membantu?</b><p>Pilih hal yang ingin diukur. Isi angka sebelum dan sesudah kegiatan, lalu periksa target. Kosongkan bagian yang belum diukur.</p></div><div id=summary>' +
     summary(d) +
     '</div>' +
     weightForm() +
-    '<h2>Pengukuran dan target</h2><div id=filters>' +
+    '<h2>Hasil dan target</h2><div id=filters>' +
     filters() +
-    '</div><section><h2>Rekomendasi perbaikan</h2><div id=tips>' +
+    '</div><section><h2>Saran perbaikan</h2><div id=tips>' +
     tips(d) +
-    '</div></section><section><h2>Dokumentasi lapangan</h2><small>Foto disimpan di browser ini dan masuk laporan. Pilih JPG, PNG, atau WebP hingga 15 MB.</small><div id=pics>' +
+    '</div></section><section><h2>Dokumentasi lapangan</h2><small>Foto tersimpan di perangkat ini dan akan muncul di laporan. Ukuran maksimal 15 MB per foto.</small><div id=pics>' +
     photoBlock(d, true) +
     '</div>' +
     field('Tanggal evaluasi', 'date', 'd', 'date') +
     '<br>' +
     field('Catatan dan tindak lanjut', 'note', 'd', 'area') +
     '<br><div class=row>' +
-    btn('Arsipkan hasil', 'archiveEval()', 'primary') +
+    btn('Simpan ke riwayat', 'archiveEval()', 'primary') +
     go(5, 'Buka laporan', 'link') +
-    '</div><p class=muted>Jika tanggal kosong, arsip memakai hari ini. Perbarui angka, tanggal dan foto untuk periode berikutnya.</p></section><section><h2>Tren mingguan</h2><select aria-label="Indikator tren" onchange="trendID=+this.value;document.getElementById(\'trend\').innerHTML=trend()">' +
+    '</div><p class=muted>Jika tanggal dikosongkan, hasil disimpan dengan tanggal hari ini.</p></section><section><h2>Perubahan tiap minggu</h2><select aria-label="Indikator tren" onchange="trendID=+this.value;document.getElementById(\'trend\').innerHTML=trend()">' +
     measures
       .map(
         (m, i) =>
