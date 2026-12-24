@@ -1073,3 +1073,190 @@ dialog {
     display: table-header-group;
   }
 }
+nav button {
+  padding: 10px 12px;
+}
+.duo,
+.catalog {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  align-items: center;
+  gap: 18px;
+}
+.duo svg {
+  width: 100%;
+  max-height: 318px;
+}
+.stat {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 32px 32px;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 0;
+  font-size: 14px;
+}
+.stat progress {
+  min-width: 0;
+  width: 100%;
+  height: 9px;
+}
+.catalog {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+}
+.catalog section {
+  margin: 0;
+}
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 14px 0;
+}
+.options button {
+  font-size: 13px;
+  padding: 9px;
+}
+summary {
+  cursor: pointer;
+  color: #106049;
+  font-weight: 700;
+}
+.fish {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 18px 0;
+  gap: 0 14px;
+}
+.fish div {
+  padding: 14px;
+  border-left: 3px solid #84ae98;
+  background: #eff6f2;
+  overflow-wrap: anywhere;
+}
+.fish div:nth-child(-n + 4) {
+  border-bottom: 4px solid #09644d;
+}
+.fish .hot {
+  background: #dafaac;
+}
+.gantt {
+  width: 130px;
+  background: #dfebe6;
+  border-radius: 8px;
+}
+.gantt i {
+  display: block;
+  background: #078060;
+  height: 12px;
+  border-radius: 8px;
+  min-width: 2px;
+}
+section > label,
+section > .fields {
+  margin: 15px 0;
+}
+section,
+button,
+td,
+th {
+  overflow-wrap: anywhere;
+}
+.scrollTable table {
+  min-width: 0;
+}
+.scrollTable th,
+.scrollTable td {
+  min-width: 65px;
+  white-space: normal;
+}
+.scrollTable th:first-child {
+  min-width: 124px;
+}
+#page section h2 {
+  margin-bottom: 10px;
+}
+@media (max-width: 760px) {
+  .duo,
+  .catalog {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .stat {
+    font-size: 12px;
+  }
+  .fish {
+    grid-template-columns: 1fr 1fr;
+  }
+  .fish div {
+    border-bottom: 2px solid #09644d;
+  }
+  .scrollTable table {
+    min-width: 530px;
+  }
+}
+@media print {
+  #paper .scrollTable {
+    overflow: visible;
+  }
+  #paper table {
+    min-width: 0;
+    width: 100%;
+  }
+  #paper tr {
+    break-inside: avoid;
+  }
+  #paper section {
+    break-inside: auto;
+  }
+  #paper td,
+  #paper th {
+    min-width: 0;
+  }
+  #paper .gantt {
+    width: 70px;
+    print-color-adjust: exact;
+  }
+  #paper h2,
+  #paper h3 {
+    break-after: avoid;
+  }
+}
+.navpart {
+  font-size: 10px;
+  letter-spacing: 1.7px;
+  color: #b1cec6;
+  padding: 16px 12px 5px;
+  font-weight: 700;
+}
+aside nav button {
+  padding: 9px 12px;
+  min-height: 40px;
+}
+aside .eyebrow {
+  margin-top: 18px;
+}
+@media (max-width: 920px) {
+  .navpart {
+    display: none;
+  }
+}
+#preview .scrollTable th:first-child {
+  width: 32%;
+}
+#preview section {
+  overflow-wrap: anywhere;
+}
+.fields label {
+  min-width: 0;
+}
+@media print {
+  #paper details {
+    display: block;
+  }
+  #paper .scrollTable th:first-child {
+    min-width: 0;
+  }
+  #paper .stat {
+    font-size: 11px;
+  }
+}

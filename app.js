@@ -58,7 +58,7 @@ function save() {
     }
   $('storage').innerHTML = ok
     ? icon(10) + ' Tersimpan di browser ini'
-    : 'Simpan PDF sebelum keluar';
+    : 'Penyimpanan gagal. Ekspor JSON.';
 }
 function toast(t) {
   $('notice').textContent = t;
@@ -95,25 +95,49 @@ function locationForm(edit = false) {
     if (edit) Object.assign(d, x);
     else idx = list.push(migrate({ ...x, q: Array(5).fill(null) })) - 1;
     $('modal').close();
-    show(edit ? n : 1);
+    show(edit ? n : 9);
   };
   $('loc').oninput = () => $('loc').setCustomValidity('');
   $('modal').showModal();
 }
 steps.push('Uji harian', 'Belajar memilah');
-const menuOrder = [0, 1, 2, 3, 7, 4, 5, 8, 6];
+steps.push('Profil wilayah', 'Prioritas USG', 'Solusi', 'Data wilayah');
+const menuOrder = [0, 9, 1, 2, 10, 11, 3, 4, 5, 12, 7, 8, 6];
+list.forEach(setup);
 function show(i, top = true) {
   if (i !== n) group = -1;
   n = i;
+  let changed = d !== list[idx];
   d = list[idx];
+  setup(d);
+  d.area.issues.forEach((v) => (v.causes ??= []));
+  if (changed) {
+    dim = 0;
+    sel = d.area.lead ?? 0;
+    limit = ['', '', '', ''];
+    group = -1;
+  }
+  if (i === 11 && d.area.lead !== null && top) sel = d.area.lead;
+  if (!d.area.issues[sel]) sel = 0;
   initEval(d);
   save();
   $('mobileNav').innerHTML = menuOrder
     .map((j) => '<option value=' + j + (n === j ? ' selected' : '') + '>' + steps[j] + '</option>')
     .join('');
   $('nav').innerHTML = menuOrder
-    .map((j) =>
-      btn(steps[j], 'show(' + j + ')', n === j ? 'active' : '', j === 7 ? 11 : j === 8 ? 12 : j),
+    .map(
+      (j) =>
+        ([9, 11, 12, 7].includes(j)
+          ? '<div class=navpart>' +
+            { 9: 'DIAGNOSIS', 11: 'INTERVENSI', 12: 'PENGELOLAAN', 7: 'PENDUKUNG' }[j] +
+            '</div>'
+          : '') +
+        btn(
+          steps[j],
+          'show(' + j + ')',
+          n === j ? 'active' : '',
+          [0, 1, 2, 3, 4, 5, 6, 11, 12, 8, 1, 12, 2][j],
+        ),
     )
     .join('');
   $('crumb').textContent = steps[n];
@@ -147,13 +171,31 @@ function show(i, top = true) {
           'Panduan penggunaan',
           'Uji harian',
           'Belajar memilah',
+          'Profil wilayah',
+          'Prioritas USG',
+          'Alternatif solusi',
+          'Bandingkan & pindahkan data',
         ][n] +
         '</h1><p style="overflow-wrap:anywhere">' +
         esc(d.name) +
         (d.demo ? ' • Simulasi' : '') +
         '</p></div>'
       : '') +
-    [overview, assess, problems, tasks, evaluation, reports, guide, daily, education][n]();
+    [
+      home,
+      testArea,
+      diagnosis,
+      actionsPage,
+      evaluation,
+      reports,
+      guideArea,
+      daily,
+      education,
+      region,
+      usg,
+      solutions,
+      compareArea,
+    ][n]();
   if (top) {
     window.scrollTo(0, 0);
     $('nav').querySelector('.active').scrollIntoView({ inline: 'nearest', block: 'nearest' });

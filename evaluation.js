@@ -199,7 +199,7 @@ function summary(x) {
 let group = -1,
   trendID = 0;
 function focus() {
-  return focusSets[complete(d) ? priority() : 5];
+  return area().actions.length ? [...new Set(area().actions.map((p) => p.m))] : focusSets[5];
 }
 function card(i) {
   let [g, t, u, , help, , low] = measures[i],
@@ -243,7 +243,7 @@ function card(i) {
     '">' +
     metricInfo(i, v) +
     '</small>' +
-    (i === 12 && ids().length
+    (i === 12 && area().actions.length
       ? '<br>' + btn('Isi sesudah dari status tugas', 'syncTasks()', 'link')
       : '') +
     '</article>'
@@ -273,8 +273,8 @@ function updateMetric(i, j, el) {
 }
 function syncTasks() {
   d.metrics[12][1] = +(
-    (100 * ids().filter((i) => d.plans[i].state === 2).length) /
-    ids().length
+    (100 * area().actions.filter((p) => p.status === states[2]).length) /
+    area().actions.length
   ).toFixed(2);
   save();
   show(4, false);
@@ -534,9 +534,9 @@ function filters() {
       .join('') +
     '</div><p class=muted>' +
     (group === -1
-      ? complete(d)
-        ? 'Disarankan untuk ' + topics[priority()][2].toLowerCase()
-        : 'Rekomendasi awal. Selesaikan asesmen agar fokus menyesuaikan lokasi.'
+      ? area().actions.length
+        ? 'Indikator pilihan di Rencana aksi. Sesuaikan target angka secara manual.'
+        : 'Contoh awal. Pilih indikator saat menyusun rencana aksi.'
       : 'Isi indikator yang relevan. Kosongkan data yang belum diukur.') +
     '</p>' +
     (group === -1
