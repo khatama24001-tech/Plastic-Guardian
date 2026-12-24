@@ -37,7 +37,7 @@ function limits(i, j) {
   let u = measures[i][2];
   return [
     u === '1–5' ? 1 : (i === 1 && j === 0) || (j === 2 && !measures[i][6]) ? 0.01 : 0,
-    i === 0 && j !== 2 ? 20 : i === 1 && j !== 2 ? 1e12 : u === '%' ? 100 : u === '1–5' ? 5 : 1e12,
+    i === 1 && j !== 2 ? 1e12 : u === '%' ? 100 : u === '1–5' ? 5 : 1e12,
   ];
 }
 // Konversi jumlah benda menjadi persentase dan kg residu menjadi persentase pengurangan.
@@ -48,17 +48,13 @@ function values(x, i) {
   let val = (j) => {
     let v = [a, b, t][j],
       [min, max] = limits(i, j);
-    return present(v) && v >= min && v <= max && !(i === 0 && j < 2 && !Number.isInteger(+v))
+    return present(v) && v >= min && v <= max
       ? +v
       : null;
   };
   a = val(0);
   b = val(1);
   t = val(2);
-  if (i === 0) {
-    a = a == null ? null : a * 5;
-    b = b == null ? null : b * 5;
-  }
   if (i === 1) {
     b = a == null || b == null ? null : (100 * (a - b)) / a;
     a = a == null ? null : 0;
@@ -166,15 +162,15 @@ function radar(z) {
 function summary(x) {
   let z = calc(x);
   return (
-    '<div class="grid pair"><section><div class=row><h2>Skor program</h2><span class="pill ' +
-    (z.filled < 20 ? 'amber' : '') +
+    '<div class="grid pair"><section><div class=row><h2>Capaian indikator tambahan</h2><span class="pill ' +
+    (!z.filled ? 'amber' : '') +
     '">' +
-    (z.filled < 20 ? 'Sementara' : 'Lengkap') +
+    (z.filled ? 'Sesuai isian' : 'Opsional') +
     '</span></div><div style="font-size:35px;color:#087451;font-weight:bold">' +
     fmt(z.score) +
     ' <small>/ 100</small></div><small>' +
     z.filled +
-    ' dari 20 indikator lengkap • ' +
+    ' indikator terukur • ' +
     z.all.filter((v) => v.full && v.post === 100).length +
     ' mencapai target</small>' +
     aspects
@@ -221,13 +217,13 @@ function card(i) {
           '<label>' +
           l +
           ' (' +
-          (j < 2 && i === 0 ? 'benda' : j < 2 && i === 1 ? 'kg' : u) +
+          (j < 2 && i === 1 ? 'kg' : u) +
           ')<input type=number min="' +
           min +
           '" max="' +
           max +
           '" step="' +
-          (j < 2 && i === 0 ? 1 : 'any') +
+          'any' +
           '" value="' +
           esc(d.metrics[i][j]) +
           '" oninput="updateMetric(' +
@@ -457,13 +453,14 @@ function removePic(i) {
 }
 function archiveEval() {
   if (busy) return toast('Tunggu sampai foto tersimpan.');
-  if (!calc(d).filled) return toast('Lengkapi minimal satu indikator.');
+  if (!calc(d).filled && !Object.values(d.review||{}).some(Boolean)) return toast('Isi hasil evaluasi terlebih dahulu.');
   if (!d.date) {
     d.date = iso();
   }
   let item = JSON.parse(
     JSON.stringify({
       date: d.date,
+      review:d.review||{},
       before: d.before,
       after: d.after,
       note: d.note || '',
@@ -517,9 +514,9 @@ function archives() {
           '<details><summary>' +
           esc(h.date) +
           ' • ' +
-          (h.metrics ? 'Skor ' + fmt(calc(h).score) + ' / 100' : score(h)) +
+          (h.metrics ? (calc(h).filled?'Indikator tambahan '+fmt(calc(h).score)+' / 100':'Evaluasi mitra dan wilayah') : score(h)) +
           '</summary>' +
-          (h.metrics ? rows(h) + photoBlock(h) : '') +
+          (h.review ? penilaianPG(h,true) : '') + (h.metrics ? rows(h) + photoBlock(h) : '') +
           '<p>' +
           esc(h.note) +
           '</p></details>',
@@ -554,7 +551,7 @@ function filterGroup(i) {
 }
 function evaluation() {
   return (
-    '<div class=hint><b>Apakah kegiatan sudah membantu?</b><p>Pilih hal yang ingin diukur. Isi angka sebelum dan sesudah kegiatan, lalu periksa target. Kosongkan bagian yang belum diukur.</p></div><div id=summary>' +
+    penilaianPG(d) + '<section><div class=row>'+btn('Simpan ke riwayat','archiveEval()','primary')+go(5,'Buka laporan','link')+'</div><p>Isian tersimpan di perangkat ini. Simpan ke riwayat sebelum mengganti kasus. Tanggal mengikuti kolom evaluasi di bawah atau hari ini bila kosong.</p></section><h2>Indikator tambahan (opsional)</h2><div class=hint><b>Apakah kegiatan sudah membantu?</b><p>Pilih hal yang ingin diukur. Isi angka sebelum dan sesudah kegiatan, lalu periksa target. Kosongkan bagian yang belum diukur.</p></div><div id=summary>' +
     summary(d) +
     '</div>' +
     weightForm() +

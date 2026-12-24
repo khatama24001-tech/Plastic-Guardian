@@ -270,6 +270,15 @@ let dim = 0,
   sel = 0;
 function setup(x) {
   initEval(x);
+  // Cadangan lama menyimpan jumlah benar dari sampel tetap. Konversi satu kali.
+  if (!x.percentPG) {
+    for (const row of [x,...x.history]) if(row.metrics){
+      for(const i of [0,1]) if(present(row.metrics[0][i]))row.metrics[0][i]=+row.metrics[0][i]*5;
+      [row.before,row.after]=row.metrics[0];
+    }
+    x.percentPG=true;
+  }
+
   if (x.area) return;
   x.area = {
     profile: [],
@@ -281,6 +290,7 @@ function setup(x) {
     lead: null,
   };
   if (x.demo) {
+    x.review??={jenis:'Jadwal angkut terpisah',indikator:'Perjalanan dengan muatan tetap terpisah',satuan:'%',awal:'0',arah:'Minimal',sumber:'Simulasi awal. Muatan tetap terpisah dalam 0 dari 4 perjalanan.'};
     let a = x.area;
     x.fac ||= 'Tim pendamping';
     x.day ||= '2026-12-07';
@@ -414,7 +424,7 @@ function home() {
     count = a.ratings.filter((v) => v !== null).length,
     top = a.issues[a.lead],
     next = count < 40 ? 1 : !a.issues.length ? 2 : !top ? 10 : !a.actions.length ? 11 : 3;
-  return `<div class=banner><div><span class=pill>${d.demo ? 'CONTOH UNTUK LATIHAN' : 'WILAYAH DAMPINGAN'}</span><h1>${esc(d.name)}</h1><p>${top ? 'Prioritas • ' + esc(top.title) : 'Periksa kondisi pemilahan sampah dan tentukan langkah bersama.'}</p><div class=line style="flex-wrap:wrap">${go(next, ['', 'Lanjutkan pemeriksaan', 'Tinjau temuan', 'Lihat rencana aksi'][next] || steps[next])}${go(9, 'Profil wilayah', 'ghost')}</div></div></div>${d.demo?'<div class="startcard"><div><b>Ini contoh pengisian.</b><br>Gunakan Desa A untuk latihan. Mulai catatan terpisah untuk wilayah yang Anda dampingi.</div>'+btn('Mulai wilayah saya','locationForm()','primary')+'</div>':nextStep(a)}<div class="grid indicators">${metric(1, 'Cek kondisi', count + ' / 40', 'Pertanyaan dijawab', '', 1)}${metric(2, 'Masalah', a.issues.length, 'Telusuri penyebabnya', 'blue', 2)}${metric(3, 'Kegiatan selesai', a.actions.filter((p) => p.status === states[2]).length + ' / ' + a.actions.length, 'Jadwal dan anggaran', '', 3)}${metric(4, 'Evaluasi', calc(d).filled + ' / 20', 'Hasil sudah lengkap', '', 4)}</div><section><div class=row><h2>Kesiapan wilayah</h2>${jump(12, 'Bandingkan wilayah →')}</div>${chartArea(a)}</section><section><div class=row><h2>Daftar prioritas</h2>${jump(10, 'Tentukan prioritas →')}</div>${rankTable()}</section>${d.demo?'':legacy()}`;
+  return `<div class=banner><div><span class=pill>${d.demo ? 'CONTOH UNTUK LATIHAN' : 'WILAYAH DAMPINGAN'}</span><h1>${esc(d.name)}</h1><p>${top ? 'Prioritas • ' + esc(top.title) : 'Periksa kondisi pemilahan sampah dan tentukan langkah bersama.'}</p><div class=line style="flex-wrap:wrap">${go(next, ['', 'Lanjutkan pemeriksaan', 'Tinjau temuan', 'Lihat rencana aksi'][next] || steps[next])}${go(9, 'Profil wilayah', 'ghost')}</div></div></div>${d.demo?'<div class="startcard"><div><b>Ini contoh pengisian.</b><br>Gunakan Desa A untuk latihan. Mulai catatan terpisah untuk wilayah yang Anda dampingi.</div>'+btn('Mulai wilayah saya','locationForm()','primary')+'</div>':nextStep(a)}<div class="grid indicators">${metric(1, 'Cek kondisi', count + ' / 40', 'Pertanyaan dijawab', '', 1)}${metric(2, 'Masalah', a.issues.length, 'Telusuri penyebabnya', 'blue', 2)}${metric(3, 'Kegiatan selesai', a.actions.filter((p) => p.status === states[2]).length + ' / ' + a.actions.length, 'Jadwal dan anggaran', '', 3)}${metric(4, 'Evaluasi', esc(d.review?.bmandiri||'Belum dinilai'), 'Kemandirian mitra', '', 4)}</div><section><div class=row><h2>Kesiapan wilayah</h2>${jump(12, 'Bandingkan wilayah →')}</div>${chartArea(a)}</section><section><div class=row><h2>Daftar prioritas</h2>${jump(10, 'Tentukan prioritas →')}</div>${rankTable()}</section>${d.demo?'':legacy()}`;
 }
 function legacy() {
   return d.q.some((v) => v != null) || ids().length
@@ -722,7 +732,7 @@ async function restorePG(el) {
     if (obj.version !== 4 || !obj.locations?.length || !Array.isArray(obj.locations)) throw Error();
     let merged = list.slice();
     for (let x of obj.locations) {
-      let a = x.area;
+    let a = x.area;
       if (
         !x.name ||
         typeof x.name !== 'string' ||
@@ -775,7 +785,7 @@ async function restorePG(el) {
         (a.lead !== null && (!Number.isInteger(a.lead) || !a.issues[a.lead]))
       )
         throw Error();
-      if(x.observations?.some(v=>typeof v.day!=='string'||typeof v.clock!=='string'||![0,1].includes(v.stage)||v.correct<0||v.correct>20))throw Error();
+      if(x.observations?.some(v=>typeof v.day!=='string'||typeof v.clock!=='string'||![0,1].includes(v.stage)||v.correct<0||!Number.isSafeInteger(v.total??20)||(v.total??20)<1||v.correct>(v.total??20)))throw Error();
       if (x.weights.some(v=>!Number.isFinite(+v)||+v<0||+v>100)||x.q.some(v=>v!==null&&![0,1,2].includes(v)))throw Error();
       if(Object.keys(x.plans).some(k=>!/^[0-5]$/.test(k)||!x.plans[k]))throw Error();
       if(a.issues.some(v=>[v.u,v.s,v.g].some(n=>n!==''&&(!Number.isInteger(+n)||+n<1||+n>5))))throw Error();
@@ -783,7 +793,7 @@ async function restorePG(el) {
         j = 1;
       while (merged.some((y) => y.name.toLowerCase() === x.name.toLowerCase()))
         x.name = name + ' (' + ++j + ')';
-      merged.push(x);
+      setup(x);merged.push(x);
     }
     if (!confirm('Tambahkan ' + obj.locations.length + ' lokasi?')) return;
     if (!ok) throw Error();
@@ -825,7 +835,7 @@ function reportArea() {
     )
     .join(
       '',
-    )}${observations().length ? recordTable(true) : ''}<section><h2>Catatan evaluasi</h2>${tanggal(d.date)} • ${val(d.note)}</section>${extraReport()}${d.history.length ? '<section><h2>Riwayat evaluasi</h2>'+archives()+'</section>' : ''}`;
+    )}${penilaianPG(d,true)}${observations().length ? '<h2>Sampel pilah (opsional)</h2>'+recordTable(true) : ''}<section><h2>Catatan evaluasi</h2>${tanggal(d.date)} • ${val(d.note)}</section>${extraReport()}${d.history.length ? '<section><h2>Riwayat evaluasi</h2>'+archives()+'</section>' : ''}`;
 }
 function tanggal(value){
  if(!value)return '—';
@@ -859,11 +869,11 @@ function guideArea(){
  [10,'Pilih masalah utama','Nilai setiap masalah dari 1 sampai 5 menurut seberapa mendesak, besar dampak, dan kemungkinan memburuk. Pilih satu masalah dan catat kesepakatan tim.'],
  [11,'Pilih kegiatan','Cari kegiatan sesuai anggaran, waktu dan jumlah petugas. Jika penyebabnya jadwal angkut yang sama, coba atur hari pengangkutan terpisah.'],
  [3,'Bagi tugas','Tetapkan siapa yang mengerjakan, kapan mulai, biaya dan tanda keberhasilannya. Ganti angka contoh dengan kesepakatan tim.'],
- [4,'Periksa hasil','Isi angka sebelum dan sesudah kegiatan. Samakan target dengan rencana. Simpan ke riwayat sebelum mengisi hasil minggu berikutnya.'],
+ [4,'Periksa hasil','Uji cara kerja mitra dengan dua kasus setara. Pilih ukuran hasil wilayah sesuai masalah. Isi indikator tambahan hanya jika diperlukan. Simpan ke riwayat sebelum mengisi hasil minggu berikutnya.'],
  [5,'Bagikan laporan','Baca ringkasan keputusan dan periksa kembali bukti. Pilih Cetak atau simpan PDF untuk membagikan laporan.'],
  [12,'Cadangkan data','Unduh salinan sebelum berganti perangkat atau membersihkan riwayat. Data tidak berpindah sendiri. Gunakan menu Data wilayah untuk membukanya kembali.']
  ];
- return '<section><h2>Dari kunjungan pertama sampai evaluasi</h2><p>Gunakan langkah ini saat mendampingi satu wilayah. Pilih tautan pada setiap langkah untuk membuka halamannya.</p>'+listGuide.map(([i,t,b],j)=>'<div class=item><h3>'+(j+1)+'. '+t+'</h3><p>'+b+'</p>'+jump(i,steps[i]+' →')+'</div>').join('')+'</section><section><h2>Alat bantu tambahan</h2><p>Jika kegiatan menyangkut cara warga memilah, coba latihan bergambar dan amati 20 benda sebelum serta sesudah kegiatan.</p>'+jump(8,'Belajar memilah')+jump(7,'Pengamatan harian')+'<details class=boxed><summary>Bagaimana membaca nilai?</summary><p>Nilai kesiapan wilayah menggambarkan kondisi awal. Untuk setiap bagian, kurangi rata-rata nilai jawaban dengan 1 lalu kalikan 25. Nilai 1 menjadi 0 dan nilai 5 menjadi 100. Nilai rendah menunjukkan hal yang perlu diperiksa.</p><p>Nilai prioritas membantu memilih masalah yang perlu didahulukan. Skor program menunjukkan seberapa dekat hasil kegiatan dengan target. Ketiganya menjawab pertanyaan berbeda.</p></details></section>';
+ return '<section><h2>Dari kunjungan pertama sampai evaluasi</h2><p>Gunakan langkah ini saat mendampingi satu wilayah. Pilih tautan pada setiap langkah untuk membuka halamannya.</p>'+listGuide.map(([i,t,b],j)=>'<div class=item><h3>'+(j+1)+'. '+t+'</h3><p>'+b+'</p>'+jump(i,steps[i]+' →')+'</div>').join('')+'</section><section><h2>Alat bantu tambahan</h2><p>Jika kegiatan menyangkut cara warga memilah, coba latihan bergambar dan tentukan sendiri jumlah sampel yang sesuai.</p>'+jump(8,'Belajar memilah')+jump(7,'Sampel pilah (opsional)')+'<details class=boxed><summary>Bagaimana membaca nilai?</summary><p>Nilai kesiapan wilayah menggambarkan kondisi awal. Untuk setiap bagian, kurangi rata-rata nilai jawaban dengan 1 lalu kalikan 25. Nilai 1 menjadi 0 dan nilai 5 menjadi 100. Nilai rendah menunjukkan hal yang perlu diperiksa.</p><p>Nilai prioritas membantu memilih masalah yang perlu didahulukan. Capaian indikator tambahan menunjukkan seberapa dekat hasil kegiatan dengan target. Ketiganya menjawab pertanyaan berbeda.</p></details></section>';
 }
 function recheckLead(i) {
   let a = area();

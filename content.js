@@ -45,7 +45,7 @@ const demo = {
   after: 17,
   when: 'Minggu pertama',
   check: 'Minggu kedua',
-  note: 'Periksa kembali tiga benda yang salah wadah.',
+  note: 'Periksa kondisi muatan saat tiba di tujuan.',
 };
 const steps = [
     'Ringkasan',
@@ -76,7 +76,7 @@ const measures = [
     'Ketepatan pemilahan',
     '%',
     80,
-    'Benda yang benar dari 20 contoh × 5. Isi jumlah benda pada kedua kolom pengamatan.',
+    'Masukkan persentase yang tepat. Bagi jumlah yang benar dengan seluruh sampel, lalu kalikan 100.',
     'Ulangi latihan dengan benda yang paling sering salah wadah.',
   ],
   [

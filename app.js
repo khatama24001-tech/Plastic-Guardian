@@ -101,7 +101,7 @@ function locationForm(edit = false) {
   $('loc').oninput = () => $('loc').setCustomValidity('');
   $('modal').showModal();
 }
-steps.push('Pengamatan harian', 'Belajar memilah');
+steps.push('Sampel pilah (opsional)', 'Belajar memilah');
 steps.push('Profil wilayah', 'Pilih prioritas', 'Solusi', 'Data wilayah');
 const menuOrder = [0, 9, 1, 2, 10, 11, 3, 4, 5, 12, 7, 8, 6];
 list.forEach(setup);
@@ -168,10 +168,10 @@ function show(i, top = true) {
           'Periksa kondisi wilayah',
           'Peta masalah',
           'Rencana aksi',
-          'Evaluasi pemilahan',
+          'Evaluasi mitra dan wilayah',
           'Laporan wilayah',
           'Panduan penggunaan',
-          'Pengamatan harian',
+          'Sampel pilah (opsional)',
           'Belajar memilah',
           'Profil wilayah',
           'Pilih prioritas',

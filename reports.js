@@ -13,7 +13,7 @@ function extraReport() {
 
 const score = (x) =>
   [x.before, x.after]
-    .map((v) => (valid(v) ? v + '/20 (' + pct(v) + ')' : 'Belum diisi'))
+    .map((v) => (valid(v) ? pct(v) : 'Belum diisi'))
     .join(' → ') +
   ' • ' +
   delta(x);

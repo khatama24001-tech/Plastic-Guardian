@@ -1,4 +1,4 @@
-// Ringkasan tugas, pemeriksaan, dan hasil uji 20 benda.
+// Ringkasan tugas, pemeriksaan, dan hasil pengamatan pilihan.
 const valid = (v) => v != null && v !== '' && Number.isInteger(+v) && v >= 0 && v <= 20;
 const pct = (v) => (valid(v) ? v * 5 + '%' : '—');
 function delta(x) {
@@ -74,9 +74,9 @@ function overview() {
     ) +
     metric(
       4,
-      'Skor program',
+      'Capaian tambahan',
       fmt(calc(d).score) + '<em> / 100</em>',
-      calc(d).filled + ' dari 20 indikator' + (calc(d).filled < 20 ? ' • sementara' : ''),
+      calc(d).filled + ' indikator tambahan',
       'purple',
       4,
     ) +
@@ -105,14 +105,14 @@ function overview() {
       : '<p class=empty>Lengkapi pemeriksaan untuk melihat usulan tindakan.</p>' + go(1)) +
     '</section><section><div class=row><h2>Ketepatan pemilahan</h2>' +
     go(4, 'Evaluasi', 'link') +
-    '</div><small>Jumlah yang tepat dari 20 benda</small>' +
+    '</div><small>Persentase yang tepat</small>' +
     (valid(d.before) || valid(d.after)
       ? chart(d)
       : '<p class=empty>Belum ada pengamatan. Catat jumlah benda yang masuk ke wadah yang tepat.</p>' +
         go(4, 'Catat hasil')) +
-    '</section></div><section class="row"><div><h2>Pengamatan harian</h2><small>' +
+    '</section></div><section class="row"><div><h2>Sampel pilah (opsional)</h2><small>' +
     observations().length +
-    ' pengamatan • 20 benda per uji</small></div>' +
+    ' pengamatan • jumlah sampel bebas</small></div>' +
     go(7, 'Buka catatan') +
     '</section><div class="row educationTitle"><h2>Panduan pemilahan</h2>' +
     go(8, 'Mulai kuis', 'link') +

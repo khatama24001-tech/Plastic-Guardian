@@ -1284,3 +1284,9 @@ button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visi
 #page .actionform .fields label:has(textarea){grid-column:1/-1}
 #page textarea{resize:vertical}
 @media(max-width:530px){.tools .line{display:grid;grid-template-columns:1fr auto;width:100%}.tools .line>.icon{display:none}.tools .line select{min-width:0;max-width:100%;width:100%}.tools .line button{padding:10px 8px}.tools button .icon{display:none}}
+.ulasan label{display:block;margin:14px 0 6px}
+.ulasan input,.ulasan select{width:100%;margin-top:5px}
+.ulasan .grid>div{min-width:0}
+.ulasan td{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:760px){.ulasan .grid{grid-template-columns:1fr}}
+@media print{.ulasan{break-inside:auto}.ulasan tr{break-inside:avoid}}

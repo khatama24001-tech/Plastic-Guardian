@@ -112,7 +112,7 @@ function field(label, k, base = 'd', type = 'text') {
         '" value="' +
         v +
         '" ' +
-        (type === 'number' ? 'min=0 max=20 step=1' : '')) +
+        (type === 'number' ? 'min=0 max=100 step=any' : '')) +
     ' oninput="' +
     (type === 'number' ? "numberInput(this,'" + k + "')" : base + '.' + k + '=this.value;save()') +
     '">' +
